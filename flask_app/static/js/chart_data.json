@@ -1,0 +1,93 @@
+{
+    "diagnosis_distribution": {
+        "labels": [
+            "Tuberculosis of lung, confirmed by unspecified means (A15.3)",
+            "Bronchitis, not specified as acute or chronic (J40)",
+            "Bronchiectasis (J47)",
+            "- (-)",
+            "Sequelae of respiratory and unspecified tuberculosis (B90.9)",
+            "Multidrug resistant tuberculosis (MDR TB) (U50.0)"
+        ],
+        "data": [
+            344,
+            247,
+            73,
+            47,
+            46,
+            37
+        ],
+        "backgroundColor": [
+            "#FF6384",
+            "#36A2EB",
+            "#FFCE56",
+            "#4BC0C0",
+            "#9966FF",
+            "#FF9F40"
+        ]
+    },
+    "severity_distribution": {
+        "labels": [
+            "Berat",
+            "Ringan"
+        ],
+        "data": [
+            8,
+            9
+        ],
+        "backgroundColor": [
+            "#FF6384",
+            "#36A2EB"
+        ]
+    },
+    "gender_distribution": {
+        "labels": [
+            "Laki-laki",
+            "Perempuan"
+        ],
+        "data": [
+            10,
+            7
+        ],
+        "backgroundColor": [
+            "#36A2EB",
+            "#FF6384"
+        ]
+    },
+    "model_performance": {
+        "labels": [
+            "SVM",
+            "Naive Bayes"
+        ],
+        "data": [
+            1.0,
+            1.0
+        ],
+        "backgroundColor": [
+            "#5da5da",
+            "#faa43a"
+        ]
+    },
+    "age_groups": {
+        "labels": [
+            "0-5",
+            "6-18",
+            "19-40",
+            "41-60",
+            "61+"
+        ],
+        "data": [
+            0,
+            0,
+            2,
+            7,
+            8
+        ],
+        "backgroundColor": [
+            "#FF6384",
+            "#36A2EB",
+            "#FFCE56",
+            "#4BC0C0",
+            "#9966FF"
+        ]
+    }
+}

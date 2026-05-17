@@ -1,0 +1,704 @@
+{
+  "statistics": {
+    "year": 2023,
+    "total_kecamatan": 17,
+    "iterations": 2,
+    "dbi_score": 0.4212660128924816,
+    "process_date": "17 Dec 2025 08:18:31"
+  },
+  "clustering_results": [
+    {
+      "kecamatan": "Sp Mamplam",
+      "coordinates": {
+        "lat": 5.081368,
+        "lng": 96.413269
+      },
+      "raw_data": {
+        "TBM": 12.0,
+        "TM": 17.0,
+        "TR": 9.0,
+        "Total": 38.0,
+        "Produksi": 5.07,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.004506760140210315,
+        "X2": 0.002023413788119671,
+        "X3": 0.0898876404494382,
+        "X4": 0.0026672593909757717,
+        "X5": 0.002027285910362923,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.10275072112562822,
+        "C2": 2.192234179506946,
+        "C3": 0.6670504374618911
+      }
+    },
+    {
+      "kecamatan": "Samalanga",
+      "coordinates": {
+        "lat": 5.084104,
+        "lng": 96.37619
+      },
+      "raw_data": {
+        "TBM": 8.0,
+        "TM": 18.0,
+        "TR": 8.0,
+        "Total": 34.0,
+        "Produksi": 5.35,
+        "Produktivitas": 297.0
+      },
+      "normalized_data": {
+        "X1": 0.002503755633450175,
+        "X2": 0.0021679433444139326,
+        "X3": 0.07865168539325842,
+        "X4": 0.002222716159146477,
+        "X5": 0.0021630849665594818,
+        "X6": 0.5
+      },
+      "cluster": 1,
+      "cluster_name": "Rendah",
+      "distances_to_centroids": {
+        "C1": 0.5126620986923084,
+        "C2": 2.2540604039811925,
+        "C3": 0.17004728814758008
+      }
+    },
+    {
+      "kecamatan": "Psg Siblah Krueng",
+      "coordinates": {
+        "lat": 5.060166,
+        "lng": 96.797103
+      },
+      "raw_data": {
+        "TBM": 180.0,
+        "TM": 605.0,
+        "TR": 15.0,
+        "Total": 800.0,
+        "Produksi": 180.29,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.08863294942413619,
+        "X2": 0.08700679288914584,
+        "X3": 0.15730337078651685,
+        "X4": 0.08735274505445655,
+        "X5": 0.0870083952916527,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.12352620269447787,
+        "C2": 2.0101648659304634,
+        "C3": 0.6898982696464484
+      }
+    },
+    {
+      "kecamatan": "Psg Selatan",
+      "coordinates": {
+        "lat": 5.066664,
+        "lng": 96.758995
+      },
+      "raw_data": {
+        "TBM": 250.0,
+        "TM": 881.0,
+        "TR": 17.0,
+        "Total": 1148.0,
+        "Produksi": 262.54,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.12368552829243863,
+        "X2": 0.1268969504263622,
+        "X3": 0.1797752808988764,
+        "X4": 0.12602800622360524,
+        "X5": 0.12689936804939203,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.19805061057187198,
+        "C2": 1.9310971849550822,
+        "C3": 0.7146690890500877
+      }
+    },
+    {
+      "kecamatan": "Peusangan",
+      "coordinates": {
+        "lat": 5.195407,
+        "lng": 96.777019
+      },
+      "raw_data": {
+        "TBM": 120.0,
+        "TM": 460.0,
+        "TR": 7.0,
+        "Total": 587.0,
+        "Produksi": 137.02,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.0585878818227341,
+        "X2": 0.06605000722647783,
+        "X3": 0.06741573033707865,
+        "X4": 0.06368081795954657,
+        "X5": 0.06602259114299154,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.13507567598907946,
+        "C2": 2.092185507116314,
+        "C3": 0.6796083323688391
+      }
+    },
+    {
+      "kecamatan": "Peulimbang",
+      "coordinates": {
+        "lat": 5.043408,
+        "lng": 96.497726
+      },
+      "raw_data": {
+        "TBM": 12.0,
+        "TM": 18.0,
+        "TR": 20.0,
+        "Total": 50.0,
+        "Produksi": 5.36,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.004506760140210315,
+        "X2": 0.0021679433444139326,
+        "X3": 0.21348314606741572,
+        "X4": 0.004000889086463658,
+        "X5": 0.0021679349328522163,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.05763603775389392,
+        "C2": 2.1431209542237206,
+        "C3": 0.6743010760655145
+      }
+    },
+    {
+      "kecamatan": "Peudada",
+      "coordinates": {
+        "lat": 5.06427,
+        "lng": 96.565018
+      },
+      "raw_data": {
+        "TBM": 20.0,
+        "TM": 40.0,
+        "TR": 29.0,
+        "Total": 89.0,
+        "Produksi": 11.92,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.008512769153730594,
+        "X2": 0.005347593582887701,
+        "X3": 0.3146067415730337,
+        "X4": 0.008335185596799289,
+        "X5": 0.005349512820885895,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.13983498244888976,
+        "C2": 2.1011599065731943,
+        "C3": 0.6967523916842463
+      }
+    },
+    {
+      "kecamatan": "Pandrah",
+      "coordinates": {
+        "lat": 5.073161,
+        "lng": 96.452408
+      },
+      "raw_data": {
+        "TBM": 10.0,
+        "TM": 13.0,
+        "TR": 15.0,
+        "Total": 38.0,
+        "Produksi": 3.85,
+        "Produktivitas": 296.0
+      },
+      "normalized_data": {
+        "X1": 0.003505257886830245,
+        "X2": 0.0014452955629426219,
+        "X3": 0.15730337078651685,
+        "X4": 0.0026672593909757717,
+        "X5": 0.0014355900226493423,
+        "X6": 0.0
+      },
+      "cluster": 1,
+      "cluster_name": "Rendah",
+      "distances_to_centroids": {
+        "C1": 1.001483701316606,
+        "C2": 2.3858026645270685,
+        "C3": 0.3363529805149306
+      }
+    },
+    {
+      "kecamatan": "Makmur",
+      "coordinates": {
+        "lat": 5.127876,
+        "lng": 96.845341
+      },
+      "raw_data": {
+        "TBM": 2000.0,
+        "TM": 6922.0,
+        "TR": 90.0,
+        "Total": 9012.0,
+        "Produksi": 2062.76,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.9999999999999998,
+        "X2": 1.0,
+        "X3": 1.0,
+        "X4": 1.0,
+        "X5": 1.0,
+        "X6": 1.0
+      },
+      "cluster": 3,
+      "cluster_name": "Tinggi",
+      "distances_to_centroids": {
+        "C1": 2.1117217548721627,
+        "C2": 0.0,
+        "C3": 2.284583891773918
+      }
+    },
+    {
+      "kecamatan": "Kutablang",
+      "coordinates": {
+        "lat": 5.207374,
+        "lng": 96.836071
+      },
+      "raw_data": {
+        "TBM": 65.0,
+        "TM": 223.0,
+        "TR": 53.0,
+        "Total": 341.0,
+        "Produksi": 66.45,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.031046569854782168,
+        "X2": 0.03179650238473768,
+        "X3": 0.5842696629213483,
+        "X4": 0.0363414092020449,
+        "X5": 0.03179637901516584,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.40381622174148724,
+        "C2": 1.9786805217262804,
+        "C3": 0.8191669585215985
+      }
+    },
+    {
+      "kecamatan": "Kuala",
+      "coordinates": {
+        "lat": 5.199339,
+        "lng": 96.629563
+      },
+      "raw_data": {
+        "TBM": 5.0,
+        "TM": 3.0,
+        "TR": 10.0,
+        "Total": 18.0,
+        "Produksi": 0.89,
+        "Produktivitas": 297.0
+      },
+      "normalized_data": {
+        "X1": 0.00100150225338007,
+        "X2": 0.0,
+        "X3": 0.10112359550561797,
+        "X4": 0.0004445432318292955,
+        "X5": 0.0,
+        "X6": 0.5
+      },
+      "cluster": 1,
+      "cluster_name": "Rendah",
+      "distances_to_centroids": {
+        "C1": 0.5090516769401288,
+        "C2": 2.2483522633723965,
+        "C3": 0.1670642861472455
+      }
+    },
+    {
+      "kecamatan": "Kota Juang",
+      "coordinates": {
+        "lat": 5.194039,
+        "lng": 96.720886
+      },
+      "raw_data": {
+        "TBM": 20.0,
+        "TM": 98.0,
+        "TR": 8.0,
+        "Total": 126.0,
+        "Produksi": 29.2,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.008512769153730594,
+        "X2": 0.013730307847954908,
+        "X3": 0.07865168539325842,
+        "X4": 0.012447210491220271,
+        "X5": 0.013730254574730703,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.10623409594431923,
+        "C2": 2.1800564383119476,
+        "C3": 0.6678671660520659
+      }
+    },
+    {
+      "kecamatan": "Juli",
+      "coordinates": {
+        "lat": 5.075897,
+        "lng": 96.699592
+      },
+      "raw_data": {
+        "TBM": 10.0,
+        "TM": 35.0,
+        "TR": 10.0,
+        "Total": 55.0,
+        "Produksi": 10.43,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.003505257886830245,
+        "X2": 0.00462494580141639,
+        "X3": 0.10112359550561797,
+        "X4": 0.004556568126250277,
+        "X5": 0.004626867843268488,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.09139779159180039,
+        "C2": 2.184817465697504,
+        "C3": 0.6667857394316101
+      }
+    },
+    {
+      "kecamatan": "Jeunieb",
+      "coordinates": {
+        "lat": 5.059482,
+        "lng": 96.48056
+      },
+      "raw_data": {
+        "TBM": 15.0,
+        "TM": 21.0,
+        "TR": 45.0,
+        "Total": 81.0,
+        "Produksi": 6.26,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.00600901352028042,
+        "X2": 0.0026015320132967198,
+        "X3": 0.4943820224719101,
+        "X4": 0.0074460991331406975,
+        "X5": 0.0026044318991983,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.31689445410264105,
+        "C2": 2.053882296953232,
+        "C3": 0.7683977806815367
+      }
+    },
+    {
+      "kecamatan": "Jeumpa",
+      "coordinates": {
+        "lat": 5.097577,
+        "lng": 96.640603
+      },
+      "raw_data": {
+        "TBM": 8.0,
+        "TM": 40.0,
+        "TR": 6.0,
+        "Total": 54.0,
+        "Produksi": 11.92,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.002503755633450175,
+        "X2": 0.005347593582887701,
+        "X3": 0.056179775280898875,
+        "X4": 0.004445432318292954,
+        "X5": 0.005349512820885895,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.1323222082480557,
+        "C2": 2.2035397143194624,
+        "C3": 0.6690606413449317
+      }
+    },
+    {
+      "kecamatan": "Jangka",
+      "coordinates": {
+        "lat": 5.23627,
+        "lng": 96.719345
+      },
+      "raw_data": {
+        "TBM": 3.0,
+        "TM": 10.0,
+        "TR": 1.0,
+        "Total": 14.0,
+        "Produksi": 2.98,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.0,
+        "X2": 0.0010117068940598353,
+        "X3": 0.0,
+        "X4": 0.0,
+        "X5": 0.0010136429551814614,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.1881760404254864,
+        "C2": 2.2351624887968207,
+        "C3": 0.6760752971826528
+      }
+    },
+    {
+      "kecamatan": "Gandapura",
+      "coordinates": {
+        "lat": 5.224821,
+        "lng": 96.882965
+      },
+      "raw_data": {
+        "TBM": 3.0,
+        "TM": 10.0,
+        "TR": 2.0,
+        "Total": 15.0,
+        "Produksi": 2.98,
+        "Produktivitas": 298.0
+      },
+      "normalized_data": {
+        "X1": 0.0,
+        "X2": 0.0010117068940598353,
+        "X3": 0.011235955056179775,
+        "X4": 0.00011113580795732371,
+        "X5": 0.0010136429551814614,
+        "X6": 1.0
+      },
+      "cluster": 2,
+      "cluster_name": "Sedang",
+      "distances_to_centroids": {
+        "C1": 0.17740082787221018,
+        "C2": 2.2301083894361087,
+        "C3": 0.674298700532594
+      }
+    }
+  ],
+  "centroids": {
+    "normalized": [
+      [
+        0.026154616540194894,
+        0.026893615128909247,
+        0.18063958513396716,
+        0.027493289106981032,
+        0.026893063093211496,
+        1.0
+      ],
+      [
+        0.9999999999999998,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.002336838591220164,
+        0.0012044129691188565,
+        0.11235955056179775,
+        0.0017781729273171898,
+        0.0011995583297362833,
+        0.33333333333333337
+      ]
+    ],
+    "original": [
+      [
+        55.23076923076921,
+        189.07692307692307,
+        17.076923076923077,
+        261.38461538461536,
+        56.339999999999996,
+        298.0
+      ],
+      [
+        1999.9999999999998,
+        6922.0,
+        90.0,
+        9012.0,
+        2062.76,
+        298.0
+      ],
+      [
+        7.666666666666668,
+        11.333333333333368,
+        11.0,
+        30.000000000000078,
+        3.363333333333351,
+        296.6666666666667
+      ]
+    ],
+    "column_names": [
+      "TBM (Ha)",
+      "TM (Ha)",
+      "TR (Ha)",
+      "Total (Ha)",
+      "Produksi (Ton)",
+      "Produktivitas (Kg/Ha)"
+    ]
+  },
+  "map_data": [
+    {
+      "kecamatan": "Sp Mamplam",
+      "lat": 5.081368,
+      "lng": 96.413269,
+      "cluster": 2,
+      "color": "#FF9800"
+    },
+    {
+      "kecamatan": "Samalanga",
+      "lat": 5.084104,
+      "lng": 96.37619,
+      "cluster": 1,
+      "color": "#4CAF50"
+    },
+    {
+      "kecamatan": "Psg Siblah Krueng",
+      "lat": 5.060166,
+      "lng": 96.797103,
+      "cluster": 2,
+      "color": "#FF9800"
+    },
+    {
+      "kecamatan": "Psg Selatan",
+      "lat": 5.066664,
+      "lng": 96.758995,
+      "cluster": 2,
+      "color": "#FF9800"
+    },
+    {
+      "kecamatan": "Peusangan",
+      "lat": 5.195407,
+      "lng": 96.777019,
+      "cluster": 2,
+      "color": "#FF9800"
+    },
+    {
+      "kecamatan": "Peulimbang",
+      "lat": 5.043408,
+      "lng": 96.497726,
+      "cluster": 2,
+      "color": "#FF9800"
+    },
+    {
+      "kecamatan": "Peudada",
+      "lat": 5.06427,
+      "lng": 96.565018,
+      "cluster": 2,
+      "color": "#FF9800"
+    },
+    {
+      "kecamatan": "Pandrah",
+      "lat": 5.073161,
+      "lng": 96.452408,
+      "cluster": 1,
+      "color": "#4CAF50"
+    },
+    {
+      "kecamatan": "Makmur",
+      "lat": 5.127876,
+      "lng": 96.845341,
+      "cluster": 3,
+      "color": "#F44336"
+    },
+    {
+      "kecamatan": "Kutablang",
+      "lat": 5.207374,
+      "lng": 96.836071,
+      "cluster": 2,
+      "color": "#FF9800"
+    },
+    {
+      "kecamatan": "Kuala",
+      "lat": 5.199339,
+      "lng": 96.629563,
+      "cluster": 1,
+      "color": "#4CAF50"
+    },
+    {
+      "kecamatan": "Kota Juang",
+      "lat": 5.194039,
+      "lng": 96.720886,
+      "cluster": 2,
+      "color": "#FF9800"
+    },
+    {
+      "kecamatan": "Juli",
+      "lat": 5.075897,
+      "lng": 96.699592,
+      "cluster": 2,
+      "color": "#FF9800"
+    },
+    {
+      "kecamatan": "Jeunieb",
+      "lat": 5.059482,
+      "lng": 96.48056,
+      "cluster": 2,
+      "color": "#FF9800"
+    },
+    {
+      "kecamatan": "Jeumpa",
+      "lat": 5.097577,
+      "lng": 96.640603,
+      "cluster": 2,
+      "color": "#FF9800"
+    },
+    {
+      "kecamatan": "Jangka",
+      "lat": 5.23627,
+      "lng": 96.719345,
+      "cluster": 2,
+      "color": "#FF9800"
+    },
+    {
+      "kecamatan": "Gandapura",
+      "lat": 5.224821,
+      "lng": 96.882965,
+      "cluster": 2,
+      "color": "#FF9800"
+    }
+  ]
+}

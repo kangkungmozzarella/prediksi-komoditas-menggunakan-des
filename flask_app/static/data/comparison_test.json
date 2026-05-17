@@ -1,0 +1,38 @@
+[
+  {
+    "Komoditas": "Karet",
+    "Alpha (\u03b1)": 0.2,
+    "Beta (\u03b2)": 0.4,
+    "Data Aktual 2024 (Ton)": 2308.26,
+    "Prediksi 2024 (Ton)": 2320.6219,
+    "Error (Ton)": -12.3619,
+    "MAPE (%)": 0.5356,
+    "MAE": 12.3619,
+    "RMSE": 12.3619,
+    "Kategori Akurasi": "Sangat Baik"
+  },
+  {
+    "Komoditas": "Pala",
+    "Alpha (\u03b1)": 0.2,
+    "Beta (\u03b2)": 0.2,
+    "Data Aktual 2024 (Ton)": 66.13,
+    "Prediksi 2024 (Ton)": 65.5145,
+    "Error (Ton)": 0.6155,
+    "MAPE (%)": 0.9308,
+    "MAE": 0.6155,
+    "RMSE": 0.6155,
+    "Kategori Akurasi": "Sangat Baik"
+  },
+  {
+    "Komoditas": "Aren",
+    "Alpha (\u03b1)": 0.1,
+    "Beta (\u03b2)": 0.1,
+    "Data Aktual 2024 (Ton)": 0.16,
+    "Prediksi 2024 (Ton)": 0.3604,
+    "Error (Ton)": -0.2004,
+    "MAPE (%)": 125.28,
+    "MAE": 0.2004,
+    "RMSE": 0.2004,
+    "Kategori Akurasi": "Kurang Baik"
+  }
+]

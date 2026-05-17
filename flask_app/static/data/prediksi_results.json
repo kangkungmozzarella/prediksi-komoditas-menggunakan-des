@@ -1,0 +1,356 @@
+{
+  "Karet": {
+    "auto": {
+      "komoditas": "Karet",
+      "mode": "auto",
+      "alpha": 0.2,
+      "beta": 0.4,
+      "prediksi_2025": 2594.6139,
+      "pred_test_2024": 2320.6219,
+      "aktual_2024": 2308.26,
+      "error_metrics": {
+        "MAPE": 0.5356,
+        "MAE": 12.3619,
+        "RMSE": 12.3619
+      },
+      "kategori_akurasi": "Sangat Baik",
+      "history": [
+        {
+          "tahun": 2020,
+          "aktual": 1195.0,
+          "fitted": 0.0,
+          "level": 1195.0,
+          "trend": 163.0,
+          "split": "train"
+        },
+        {
+          "tahun": 2021,
+          "aktual": 1358.0,
+          "fitted": 1358.0,
+          "level": 1358.0,
+          "trend": 163.0,
+          "split": "train"
+        },
+        {
+          "tahun": 2022,
+          "aktual": 2433.94,
+          "fitted": 1521.0,
+          "level": 1703.588,
+          "trend": 236.0352,
+          "split": "train"
+        },
+        {
+          "tahun": 2023,
+          "aktual": 2457.35,
+          "fitted": 1939.6232,
+          "level": 2043.1686,
+          "trend": 277.4533,
+          "split": "train"
+        },
+        {
+          "tahun": 2024,
+          "aktual": 2308.26,
+          "fitted": 2320.6219,
+          "level": 2318.1495,
+          "trend": 276.4644,
+          "split": "test"
+        }
+      ],
+      "timestamp": "17 May 2026 10:20:09"
+    },
+    "manual": {
+      "komoditas": "Karet",
+      "mode": "manual",
+      "alpha": 0.5,
+      "beta": 0.3,
+      "prediksi_2025": 2770.3102,
+      "pred_test_2024": 2694.3124,
+      "aktual_2024": 2308.26,
+      "error_metrics": {
+        "MAPE": 16.7248,
+        "MAE": 386.0524,
+        "RMSE": 386.0524
+      },
+      "kategori_akurasi": "Baik",
+      "history": [
+        {
+          "tahun": 2020,
+          "aktual": 1195.0,
+          "fitted": 0.0,
+          "level": 1195.0,
+          "trend": 163.0,
+          "split": "train"
+        },
+        {
+          "tahun": 2021,
+          "aktual": 1358.0,
+          "fitted": 1358.0,
+          "level": 1358.0,
+          "trend": 163.0,
+          "split": "train"
+        },
+        {
+          "tahun": 2022,
+          "aktual": 2433.94,
+          "fitted": 1521.0,
+          "level": 1977.47,
+          "trend": 299.941,
+          "split": "train"
+        },
+        {
+          "tahun": 2023,
+          "aktual": 2457.35,
+          "fitted": 2277.411,
+          "level": 2367.3805,
+          "trend": 326.9319,
+          "split": "train"
+        },
+        {
+          "tahun": 2024,
+          "aktual": 2308.26,
+          "fitted": 2694.3124,
+          "level": 2501.2862,
+          "trend": 269.024,
+          "split": "test"
+        }
+      ],
+      "timestamp": "17 May 2026 10:20:09"
+    }
+  },
+  "Pala": {
+    "auto": {
+      "komoditas": "Pala",
+      "mode": "auto",
+      "alpha": 0.2,
+      "beta": 0.2,
+      "prediksi_2025": 72.1583,
+      "pred_test_2024": 65.5145,
+      "aktual_2024": 66.13,
+      "error_metrics": {
+        "MAPE": 0.9307,
+        "MAE": 0.6155,
+        "RMSE": 0.6155
+      },
+      "kategori_akurasi": "Sangat Baik",
+      "history": [
+        {
+          "tahun": 2020,
+          "aktual": 34.23,
+          "fitted": 0.0,
+          "level": 34.23,
+          "trend": 4.51,
+          "split": "train"
+        },
+        {
+          "tahun": 2021,
+          "aktual": 38.74,
+          "fitted": 38.74,
+          "level": 38.74,
+          "trend": 4.51,
+          "split": "train"
+        },
+        {
+          "tahun": 2022,
+          "aktual": 76.45,
+          "fitted": 43.25,
+          "level": 49.89,
+          "trend": 5.838,
+          "split": "train"
+        },
+        {
+          "tahun": 2023,
+          "aktual": 72.18,
+          "fitted": 55.728,
+          "level": 59.0184,
+          "trend": 6.4961,
+          "split": "train"
+        },
+        {
+          "tahun": 2024,
+          "aktual": 66.13,
+          "fitted": 65.5145,
+          "level": 65.6376,
+          "trend": 6.5207,
+          "split": "test"
+        }
+      ],
+      "timestamp": "17 May 2026 10:20:09"
+    },
+    "manual": {
+      "komoditas": "Pala",
+      "mode": "manual",
+      "alpha": 0.4,
+      "beta": 0.2,
+      "prediksi_2025": 78.553,
+      "pred_test_2024": 74.9343,
+      "aktual_2024": 66.13,
+      "error_metrics": {
+        "MAPE": 13.3136,
+        "MAE": 8.8043,
+        "RMSE": 8.8043
+      },
+      "kategori_akurasi": "Baik",
+      "history": [
+        {
+          "tahun": 2020,
+          "aktual": 34.23,
+          "fitted": 0.0,
+          "level": 34.23,
+          "trend": 4.51,
+          "split": "train"
+        },
+        {
+          "tahun": 2021,
+          "aktual": 38.74,
+          "fitted": 38.74,
+          "level": 38.74,
+          "trend": 4.51,
+          "split": "train"
+        },
+        {
+          "tahun": 2022,
+          "aktual": 76.45,
+          "fitted": 43.25,
+          "level": 56.53,
+          "trend": 7.166,
+          "split": "train"
+        },
+        {
+          "tahun": 2023,
+          "aktual": 72.18,
+          "fitted": 63.696,
+          "level": 67.0896,
+          "trend": 7.8447,
+          "split": "train"
+        },
+        {
+          "tahun": 2024,
+          "aktual": 66.13,
+          "fitted": 74.9343,
+          "level": 71.4126,
+          "trend": 7.1404,
+          "split": "test"
+        }
+      ],
+      "timestamp": "17 May 2026 10:20:09"
+    }
+  },
+  "Aren": {
+    "auto": {
+      "komoditas": "Aren",
+      "mode": "auto",
+      "alpha": 0.1,
+      "beta": 0.1,
+      "prediksi_2025": 0.262,
+      "pred_test_2024": 0.3604,
+      "aktual_2024": 0.16,
+      "error_metrics": {
+        "MAPE": 125.25,
+        "MAE": 0.2004,
+        "RMSE": 0.2004
+      },
+      "kategori_akurasi": "Kurang Baik",
+      "history": [
+        {
+          "tahun": 2020,
+          "aktual": 0.64,
+          "fitted": 0.0,
+          "level": 0.64,
+          "trend": -0.08,
+          "split": "train"
+        },
+        {
+          "tahun": 2021,
+          "aktual": 0.56,
+          "fitted": 0.56,
+          "level": 0.56,
+          "trend": -0.08,
+          "split": "train"
+        },
+        {
+          "tahun": 2022,
+          "aktual": 0.6,
+          "fitted": 0.48,
+          "level": 0.492,
+          "trend": -0.0788,
+          "split": "train"
+        },
+        {
+          "tahun": 2023,
+          "aktual": 0.65,
+          "fitted": 0.4132,
+          "level": 0.4369,
+          "trend": -0.0764,
+          "split": "train"
+        },
+        {
+          "tahun": 2024,
+          "aktual": 0.16,
+          "fitted": 0.3604,
+          "level": 0.3404,
+          "trend": -0.0784,
+          "split": "test"
+        }
+      ],
+      "timestamp": "17 May 2026 10:20:09"
+    },
+    "manual": {
+      "komoditas": "Aren",
+      "mode": "manual",
+      "alpha": 0.3,
+      "beta": 0.2,
+      "prediksi_2025": 0.2819,
+      "pred_test_2024": 0.4448,
+      "aktual_2024": 0.16,
+      "error_metrics": {
+        "MAPE": 178.0,
+        "MAE": 0.2848,
+        "RMSE": 0.2848
+      },
+      "kategori_akurasi": "Kurang Baik",
+      "history": [
+        {
+          "tahun": 2020,
+          "aktual": 0.64,
+          "fitted": 0.0,
+          "level": 0.64,
+          "trend": -0.08,
+          "split": "train"
+        },
+        {
+          "tahun": 2021,
+          "aktual": 0.56,
+          "fitted": 0.56,
+          "level": 0.56,
+          "trend": -0.08,
+          "split": "train"
+        },
+        {
+          "tahun": 2022,
+          "aktual": 0.6,
+          "fitted": 0.48,
+          "level": 0.516,
+          "trend": -0.0728,
+          "split": "train"
+        },
+        {
+          "tahun": 2023,
+          "aktual": 0.65,
+          "fitted": 0.4432,
+          "level": 0.5052,
+          "trend": -0.0604,
+          "split": "train"
+        },
+        {
+          "tahun": 2024,
+          "aktual": 0.16,
+          "fitted": 0.4448,
+          "level": 0.3594,
+          "trend": -0.0775,
+          "split": "test"
+        }
+      ],
+      "timestamp": "17 May 2026 10:20:09"
+    }
+  }
+}

@@ -1,0 +1,1107 @@
+{% extends "layouts/main_layout.html" %}
+
+{% block title %}Dashboard - Prediksi Produksi Perkebunan Kabupaten Bireuen{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --green-dark:  #1B4332;
+    --green-mid:   #2D6A4F;
+    --green-base:  #40916C;
+    --green-light: #74C69D;
+    --green-pale:  #D8F3DC;
+    --amber:       #F4A261;
+    --amber-dark:  #E76F51;
+    --ink:         #1A1A2E;
+    --muted:       #6B7280;
+}
+
+/* ── WIDGET CARDS ──────────────────────────────────── */
+.widget-card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(27,67,50,0.08);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.widget-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(27,67,50,0.15);
+}
+
+.widget-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    transform: translate(20px, -20px);
+}
+
+.widget-card .card-body { padding: 24px; }
+
+.widget-num {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+    color: white;
+}
+
+.widget-lbl {
+    font-size: 0.82rem;
+    opacity: 0.85;
+    font-weight: 500;
+    color: white;
+}
+
+.widget-sub {
+    font-size: 0.72rem;
+    opacity: 0.7;
+    color: white;
+    margin-top: 6px;
+}
+
+.widget-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.bg-green { background: linear-gradient(135deg, #1B4332, #2D6A4F) !important; }
+.bg-blue  { background: linear-gradient(135deg, #1E3A5F, #2563EB) !important; }
+.bg-amber { background: linear-gradient(135deg, #92400E, #F59E0B) !important; }
+.bg-teal  { background: linear-gradient(135deg, #134E4A, #0D9488) !important; }
+
+/* ── CARD UMUM ─────────────────────────────────────── */
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(27,67,50,0.07);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 8px 30px rgba(27,67,50,0.12);
+}
+
+.card-header-custom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.card-title-custom {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ── METHOD BADGES ─────────────────────────────────── */
+.method-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.badge-des {
+    background: rgba(27,67,50,0.1);
+    color: var(--green-dark);
+    border: 1px solid rgba(27,67,50,0.2);
+}
+
+.badge-holt {
+    background: rgba(244,162,97,0.15);
+    color: #92400E;
+    border: 1px solid rgba(244,162,97,0.3);
+}
+
+.badge-mape {
+    background: rgba(13,148,136,0.1);
+    color: #134E4A;
+    border: 1px solid rgba(13,148,136,0.25);
+}
+
+/* ── AKURASI BADGES ────────────────────────────────── */
+.akurasi-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.akurasi-sangat-baik { background:#D1FAE5; color:#065F46; }
+.akurasi-baik        { background:#DBEAFE; color:#1E40AF; }
+.akurasi-cukup       { background:#FEF3C7; color:#92400E; }
+.akurasi-kurang      { background:#FEE2E2; color:#991B1B; }
+
+/* ── KOMODITAS BADGES ──────────────────────────────── */
+.k-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.k-karet { background:rgba(27,67,50,0.1);   color:#1B4332; border:1px solid rgba(27,67,50,0.2); }
+.k-pala  { background:rgba(244,162,97,0.15); color:#92400E; border:1px solid rgba(244,162,97,0.3); }
+.k-aren  { background:rgba(64,145,108,0.12); color:#065F46; border:1px solid rgba(64,145,108,0.25); }
+
+/* ── PARAM CHIP (di dalam card hijau gelap) ────────── */
+.param-chip {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-family: monospace;
+}
+
+/* ── PARAM CHIP (di luar card, background terang) ──── */
+.param-chip-dark {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(27,67,50,0.08);
+    border: 1px solid rgba(27,67,50,0.15);
+    color: var(--green-dark);
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-family: monospace;
+}
+
+/* ── PRODUKSI CARD ─────────────────────────────────── */
+.produksi-card {
+    background: linear-gradient(135deg, #1B4332, #2D6A4F);
+    border-radius: 14px;
+    padding: 20px;
+    color: white;
+    margin-bottom: 12px;
+    transition: transform 0.2s;
+}
+
+.produksi-card:hover { transform: translateX(4px); }
+
+.produksi-card .k-name {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 2px;
+    color: white;
+}
+
+.produksi-card .k-latin {
+    font-size: 0.75rem;
+    opacity: 0.6;
+    margin-bottom: 12px;
+    color: white;
+}
+
+.produksi-card .pred-val {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #74C69D;
+}
+
+.produksi-card .pred-unit {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    color: white;
+}
+
+.produksi-mini-stats {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    flex-wrap: wrap;
+}
+
+.mini-stat { flex: 1; min-width: 50px; }
+.mini-stat .ms-val {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+}
+.mini-stat .ms-lbl {
+    font-size: 0.68rem;
+    opacity: 0.6;
+    margin-top: 2px;
+    color: white;
+}
+
+/* ── CHART BUTTONS ─────────────────────────────────── */
+.chart-btn {
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: white;
+}
+
+.chart-btn-karet {
+    border: 2px solid #1B4332;
+    color: #1B4332;
+}
+
+.chart-btn-karet.active {
+    background: #1B4332;
+    color: white;
+}
+
+.chart-btn-pala {
+    border: 2px solid #92400E;
+    color: #92400E;
+}
+
+.chart-btn-pala.active {
+    background: #92400E;
+    color: white;
+}
+
+.chart-btn-aren {
+    border: 2px solid #065F46;
+    color: #065F46;
+}
+
+.chart-btn-aren.active {
+    background: #065F46;
+    color: white;
+}
+
+/* ── GRAFIK CONTAINER ──────────────────────────────── */
+.chart-container {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}
+
+/* ── LEGEND DOT ────────────────────────────────────── */
+.legend-dot {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.legend-line {
+    display: inline-block;
+    width: 20px; height: 3px;
+    vertical-align: middle;
+    margin-right: 5px;
+    border-radius: 2px;
+}
+
+/* ── TABLE ─────────────────────────────────────────── */
+.table thead th {
+    background: linear-gradient(135deg, #1B4332, #2D6A4F);
+    color: white;
+    border: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-align: center;
+    vertical-align: middle;
+    padding: 14px 12px;
+}
+
+.table tbody td {
+    text-align: center;
+    vertical-align: middle;
+    font-size: 0.88rem;
+    padding: 12px;
+    border-color: #F3F4F6;
+    color: #1A1A2E;
+}
+
+.table tbody tr:hover { background: rgba(27,67,50,0.04); }
+
+/* ── HISTORY TABLE ─────────────────────────────────── */
+.history-train { background: rgba(37,99,235,0.05); }
+.history-test  { background: rgba(244,162,97,0.10); }
+.history-pred  { background: rgba(156,39,176,0.05); }
+
+/* ── STATUS ALERT ──────────────────────────────────── */
+.status-alert {
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-ready   { background:#D1FAE5; color:#065F46; border:1px solid #A7F3D0; }
+.status-warning { background:#FEF3C7; color:#92400E; border:1px solid #FDE68A; }
+.status-error   { background:#FEE2E2; color:#991B1B; border:1px solid #FECACA; }
+
+/* ── SELECT ────────────────────────────────────────── */
+.select-custom {
+    border: 2px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    outline: none;
+    font-family: inherit;
+    cursor: pointer;
+    color: #1A1A2E;
+    background: white;
+    transition: border-color 0.2s;
+}
+
+.select-custom:focus {
+    border-color: var(--green-base);
+}
+
+/* ── ANIMASI ───────────────────────────────────────── */
+@keyframes fadeInUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+
+.card { animation: fadeInUp 0.5s ease both; }
+
+@media (max-width: 768px) {
+    .widget-num { font-size: 1.6rem; }
+    .produksi-mini-stats { gap: 8px; }
+    .chart-container { height: 220px; }
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="row gy-4">
+<div class="col-lg-12">
+
+    <!-- ── PAGE TITLE ───────────────────────────────── -->
+    <div class="card mb-4">
+        <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h4 class="mb-1" style="color:var(--green-dark);font-weight:700;">
+                    Selamat Datang, {{ session.get('username', 'User') }}!
+                </h4>
+                <p class="text-muted mb-0" style="font-size:0.9rem;">
+                    Dashboard Prediksi Produksi Komoditas Perkebunan Kabupaten Bireuen
+                    menggunakan Metode Double Exponential Smoothing (Holt)
+                </p>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <span class="method-badge badge-des">
+                    <i class="ph ph-chart-line-up me-1"></i>DES Holt
+                </span>
+                <span class="method-badge badge-holt">
+                    <i class="ph ph-trend-up me-1"></i>Forecasting
+                </span>
+                <span class="method-badge badge-mape">
+                    <i class="ph ph-target me-1"></i>MAPE · MAE · RMSE
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── STATUS FILE ──────────────────────────────── -->
+    {% if status %}
+        {% if status.all_ready %}
+        <div class="status-alert status-ready mb-4">
+            <i class="ph ph-check-circle" style="font-size:1.2rem;flex-shrink:0;"></i>
+            <span><strong>Semua file hasil notebook tersedia.</strong>
+            Data ditampilkan berdasarkan hasil komputasi notebook terbaru.</span>
+        </div>
+        {% else %}
+        <div class="status-alert status-warning mb-4">
+            <i class="ph ph-warning" style="font-size:1.2rem;flex-shrink:0;"></i>
+            <span><strong>Beberapa file belum tersedia.</strong>
+            Jalankan notebook <code>des.ipynb</code> terlebih dahulu.</span>
+        </div>
+        {% endif %}
+    {% endif %}
+
+    <!-- ── WIDGET CARDS ─────────────────────────────── -->
+    <div class="row gy-4 mb-4">
+        <div class="col-xxl-3 col-sm-6">
+            <div class="card widget-card bg-green">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="widget-num">3</div>
+                            <div class="widget-lbl">Komoditas Perkebunan</div>
+                            <div class="widget-sub">Karet · Pala · Aren</div>
+                        </div>
+                        <div class="widget-icon">
+                            <i class="ph ph-plant"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-3 col-sm-6">
+            <div class="card widget-card bg-blue">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="widget-num">{{ total_records }}</div>
+                            <div class="widget-lbl">Total Record Data</div>
+                            <div class="widget-sub">18 Kecamatan × 5 Tahun × 3 Komoditas</div>
+                        </div>
+                        <div class="widget-icon">
+                            <i class="ph ph-database"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-3 col-sm-6">
+            <div class="card widget-card bg-amber">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="widget-num">
+                                {% if avg_mape %}{{ avg_mape }}%{% else %}—{% endif %}
+                            </div>
+                            <div class="widget-lbl">Rata-rata MAPE</div>
+                            <div class="widget-sub">Akurasi testing 2024</div>
+                        </div>
+                        <div class="widget-icon">
+                            <i class="ph ph-target"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-3 col-sm-6">
+            <div class="card widget-card bg-teal">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="widget-num">{{ year_pred }}</div>
+                            <div class="widget-lbl">Tahun Prediksi</div>
+                            <div class="widget-sub">Training 2020–2023 · Testing 2024</div>
+                        </div>
+                        <div class="widget-icon">
+                            <i class="ph ph-calendar-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── PREDIKSI 2025 + GRAFIK ────────────────────── -->
+    <div class="row gy-4 mb-4">
+
+        <!-- Prediksi 2025 per komoditas -->
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="card-header-custom">
+                        <h5 class="card-title-custom">
+                            <i class="ph ph-magic-wand" style="color:var(--green-base)"></i>
+                            Prediksi Produksi 2025
+                        </h5>
+                        <span class="method-badge badge-des" style="font-size:0.72rem;">
+                            DES Holt
+                        </span>
+                    </div>
+
+                    {% if summary %}
+                        {% for komoditas in komoditas_list %}
+                        {% set s = summary[komoditas] %}
+                        <div class="produksi-card">
+                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                <div>
+                                    <div class="k-name">
+                                        {% if komoditas == 'Karet' %}🌳
+                                        {% elif komoditas == 'Pala' %}🌿
+                                        {% else %}🍃{% endif %}
+                                        {{ komoditas }}
+                                    </div>
+                                    <div class="k-latin">
+                                        {% if komoditas == 'Karet' %}Hevea brasiliensis
+                                        {% elif komoditas == 'Pala' %}Myristica fragrans
+                                        {% else %}Arenga pinnata{% endif %}
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1">
+                                    <span class="param-chip">α={{ s.alpha }}</span>
+                                    <span class="param-chip">β={{ s.beta }}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="pred-val">
+                                    {{ "%.2f"|format(s.prediksi_2025) }}
+                                </span>
+                                <span class="pred-unit"> Ton</span>
+                            </div>
+                            <div class="produksi-mini-stats">
+                                <div class="mini-stat">
+                                    <div class="ms-val">{{ s.MAPE }}%</div>
+                                    <div class="ms-lbl">MAPE</div>
+                                </div>
+                                <div class="mini-stat">
+                                    <div class="ms-val">{{ s.MAE }}</div>
+                                    <div class="ms-lbl">MAE</div>
+                                </div>
+                                <div class="mini-stat">
+                                    <div class="ms-val">{{ s.RMSE }}</div>
+                                    <div class="ms-lbl">RMSE</div>
+                                </div>
+                                <div class="mini-stat">
+                                    <div class="ms-val" style="font-size:0.72rem;">
+                                        {{ s.kategori }}
+                                    </div>
+                                    <div class="ms-lbl">Kategori</div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="status-alert status-warning">
+                            <i class="ph ph-warning"></i>
+                            Data belum tersedia. Jalankan notebook terlebih dahulu.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Grafik tren -->
+        <div class="col-lg-8">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="card-header-custom">
+                        <h5 class="card-title-custom">
+                            <i class="ph ph-chart-line" style="color:var(--green-base)"></i>
+                            Tren Produksi & Prediksi per Komoditas
+                        </h5>
+                        <div class="d-flex gap-2">
+                            <button class="chart-btn chart-btn-karet active"
+                                    id="btnKaret"
+                                    onclick="switchChart('Karet')">Karet</button>
+                            <button class="chart-btn chart-btn-pala"
+                                    id="btnPala"
+                                    onclick="switchChart('Pala')">Pala</button>
+                            <button class="chart-btn chart-btn-aren"
+                                    id="btnAren"
+                                    onclick="switchChart('Aren')">Aren</button>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="chartTren"></canvas>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="d-flex gap-3 mt-3 flex-wrap"
+                         style="font-size:0.78rem;color:var(--muted);">
+                        <span>
+                            <span class="legend-line" style="background:#2563EB;"></span>
+                            Data Aktual Training
+                        </span>
+                        <span>
+                            <span class="legend-dot" style="background:#4CAF50;"></span>
+                            Data Aktual Testing
+                        </span>
+                        <span>
+                            <span class="legend-dot"
+                                  style="background:#FF5722;border:2px dashed #FF5722;
+                                         background:none;width:12px;height:12px;
+                                         border-radius:0;display:inline-block;
+                                         vertical-align:middle;margin-right:5px;"></span>
+                            Prediksi Testing
+                        </span>
+                        <span>
+                            <span class="legend-dot" style="background:#9C27B0;"></span>
+                            Prediksi 2025
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── TABEL COMPARISON ──────────────────────────── -->
+    <div class="row gy-4 mb-4">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-header-custom">
+                        <h5 class="card-title-custom">
+                            <i class="ph ph-arrows-left-right"
+                               style="color:var(--green-base)"></i>
+                            Tabel Comparison: Prediksi DES vs Data Aktual (Testing 2024)
+                        </h5>
+                        <span class="method-badge badge-mape">Evaluasi Akurasi</span>
+                    </div>
+
+                    {% if comparison %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Komoditas</th>
+                                    <th>Alpha (α)</th>
+                                    <th>Beta (β)</th>
+                                    <th>Aktual 2024 (Ton)</th>
+                                    <th>Prediksi 2024 (Ton)</th>
+                                    <th>Error (Ton)</th>
+                                    <th>MAPE (%)</th>
+                                    <th>MAE</th>
+                                    <th>RMSE</th>
+                                    <th>Kategori</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in comparison %}
+                                <tr>
+                                    <td>
+                                        <span class="k-badge
+                                            {% if row.Komoditas == 'Karet' %}k-karet
+                                            {% elif row.Komoditas == 'Pala' %}k-pala
+                                            {% else %}k-aren{% endif %}">
+                                            {% if row.Komoditas == 'Karet' %}🌳
+                                            {% elif row.Komoditas == 'Pala' %}🌿
+                                            {% else %}🍃{% endif %}
+                                            {{ row.Komoditas }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="param-chip-dark">
+                                            {{ row['Alpha (α)'] }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="param-chip-dark">
+                                            {{ row['Beta (β)'] }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <strong>
+                                            {{ "%.4f"|format(row['Data Aktual 2024 (Ton)']) }}
+                                        </strong>
+                                    </td>
+                                    <td>
+                                        {{ "%.4f"|format(row['Prediksi 2024 (Ton)']) }}
+                                    </td>
+                                    <td>
+                                        <span style="color:{% if row['Error (Ton)'] < 0 %}#DC2626{% else %}#16A34A{% endif %};font-weight:600;">
+                                            {{ "%.4f"|format(row['Error (Ton)']) }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <strong>
+                                            {{ "%.4f"|format(row['MAPE (%)']) }}%
+                                        </strong>
+                                    </td>
+                                    <td>{{ "%.4f"|format(row['MAE']) }}</td>
+                                    <td>{{ "%.4f"|format(row['RMSE']) }}</td>
+                                    <td>
+                                        <span class="akurasi-badge
+                                            {% if row['Kategori Akurasi'] == 'Sangat Baik' %}akurasi-sangat-baik
+                                            {% elif row['Kategori Akurasi'] == 'Baik' %}akurasi-baik
+                                            {% elif row['Kategori Akurasi'] == 'Cukup' %}akurasi-cukup
+                                            {% else %}akurasi-kurang{% endif %}">
+                                            {{ row['Kategori Akurasi'] }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="status-alert status-ready mt-3">
+                        <i class="ph ph-info" style="flex-shrink:0;"></i>
+                        <span>
+                            <strong>Interpretasi MAPE:</strong>
+                            &lt;10% = Sangat Baik &nbsp;|&nbsp;
+                            10–20% = Baik &nbsp;|&nbsp;
+                            20–50% = Cukup &nbsp;|&nbsp;
+                            &gt;50% = Kurang Baik
+                        </span>
+                    </div>
+                    {% else %}
+                    <div class="status-alert status-warning">
+                        <i class="ph ph-warning"></i>
+                        Data comparison belum tersedia. Jalankan notebook terlebih dahulu.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── TABEL HISTORY DES ─────────────────────────── -->
+    <div class="row gy-4 mb-4">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-header-custom">
+                        <h5 class="card-title-custom">
+                            <i class="ph ph-table" style="color:var(--green-base)"></i>
+                            Tabel Iterasi DES — Level & Trend per Periode
+                        </h5>
+                        <select class="select-custom"
+                                id="selectKomoditasHistory"
+                                onchange="renderHistory()">
+                            <option value="Karet">🌳 Karet</option>
+                            <option value="Pala">🌿 Pala</option>
+                            <option value="Aren">🍃 Aren</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0" id="historyTable">
+                            <thead>
+                                <tr>
+                                    <th>Tahun</th>
+                                    <th>Split</th>
+                                    <th>Aktual (Ton)</th>
+                                    <th>Fitted (Ton)</th>
+                                    <th>Level (L)</th>
+                                    <th>Trend (T)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyBody">
+                                <tr>
+                                    <td colspan="6"
+                                        class="text-center py-4"
+                                        style="color:var(--muted);">
+                                        Memuat data...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── INFO METODOLOGI ──────────────────────────── -->
+    <div class="row gy-4">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title-custom mb-4">
+                        <i class="ph ph-info" style="color:var(--green-base)"></i>
+                        Parameter & Variabel Penelitian
+                    </h5>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div style="background:var(--green-pale);border-radius:12px;
+                                        padding:18px;height:100%;">
+                                <div style="font-weight:700;color:var(--green-dark);
+                                            margin-bottom:10px;">
+                                    <i class="ph ph-gear me-2"></i>Parameter DES
+                                </div>
+                                <div style="font-size:0.88rem;color:var(--muted);
+                                            line-height:1.8;">
+                                    <div>• <strong>α (Alpha)</strong> — Pemulusan Level</div>
+                                    <div>• <strong>β (Beta)</strong> — Pemulusan Trend</div>
+                                    <div>• Grid Search 0.1 – 0.9</div>
+                                    <div>• Optimasi MAPE terkecil</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div style="background:#FEF3C7;border-radius:12px;
+                                        padding:18px;height:100%;">
+                                <div style="font-weight:700;color:#92400E;margin-bottom:10px;">
+                                    <i class="ph ph-split-horizontal me-2"></i>Split Data
+                                </div>
+                                <div style="font-size:0.88rem;color:var(--muted);
+                                            line-height:1.8;">
+                                    <div>• <strong>Training</strong> — 2020, 2021, 2022, 2023</div>
+                                    <div>• <strong>Testing</strong>  — 2024</div>
+                                    <div>• <strong>Prediksi</strong> — 2025</div>
+                                    <div>• Data: Total Kabupaten Bireuen</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div style="background:#EFF6FF;border-radius:12px;
+                                        padding:18px;height:100%;">
+                                <div style="font-weight:700;color:#1E40AF;margin-bottom:10px;">
+                                    <i class="ph ph-chart-bar me-2"></i>Evaluasi Akurasi
+                                </div>
+                                <div style="font-size:0.88rem;color:var(--muted);
+                                            line-height:1.8;">
+                                    <div>• <strong>MAPE</strong> — Mean Absolute Percentage Error</div>
+                                    <div>• <strong>MAE</strong>  — Mean Absolute Error</div>
+                                    <div>• <strong>RMSE</strong> — Root Mean Square Error</div>
+                                    <div>• Kategori: Sangat Baik / Baik / Cukup / Kurang</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+
+<script>
+// ── DATA DARI FLASK ─────────────────────────────────────────
+const summaryData = {{ summary | tojson if summary else '{}' }};
+const YEARS_TRAIN = {{ years_train | tojson }};
+const YEARS_TEST  = {{ years_test  | tojson }};
+const YEAR_PRED   = {{ year_pred }};
+
+// ── CHART ───────────────────────────────────────────────────
+let chartInstance = null;
+
+function buildChartData(komoditas) {
+    if (!summaryData[komoditas]) return null;
+    const s = summaryData[komoditas];
+
+    const labels = [...YEARS_TRAIN.map(String), '2024', '2025'];
+    const n = YEARS_TRAIN.length;
+
+    // Buat array null sesuai panjang labels
+    const nullArr = labels.map(() => null);
+
+    // Training actual
+    const trainData = [...nullArr];
+    YEARS_TRAIN.forEach((y, i) => { trainData[i] = s.data_train[i]; });
+
+    // Testing actual
+    const testData = [...nullArr];
+    testData[n] = s.data_test[0];
+
+    // Prediksi testing
+    const predTestData = [...nullArr];
+    predTestData[n] = s.pred_test_2024;
+
+    // Prediksi 2025 (garis dari 2024 ke 2025)
+    const pred2025Data = [...nullArr];
+    pred2025Data[n]     = s.data_test[0];
+    pred2025Data[n + 1] = s.prediksi_2025;
+
+    return {
+        labels,
+        datasets: [
+            {
+                label: 'Data Aktual Training',
+                data: trainData,
+                borderColor: '#2563EB',
+                backgroundColor: 'rgba(37,99,235,0.08)',
+                pointRadius: 6,
+                pointBackgroundColor: '#2563EB',
+                fill: true,
+                tension: 0.3,
+                borderWidth: 2.5,
+                spanGaps: false
+            },
+            {
+                label: 'Data Aktual Testing',
+                data: testData,
+                borderColor: '#4CAF50',
+                backgroundColor: 'rgba(76,175,80,0.1)',
+                pointRadius: 9,
+                pointBackgroundColor: '#4CAF50',
+                fill: false,
+                borderWidth: 2.5,
+                spanGaps: false
+            },
+            {
+                label: 'Prediksi Testing 2024',
+                data: predTestData,
+                borderColor: '#FF5722',
+                backgroundColor: 'rgba(255,87,34,0.1)',
+                pointRadius: 9,
+                pointBackgroundColor: '#FF5722',
+                pointStyle: 'triangle',
+                fill: false,
+                borderDash: [6, 4],
+                borderWidth: 2,
+                spanGaps: false
+            },
+            {
+                label: 'Prediksi ' + YEAR_PRED,
+                data: pred2025Data,
+                borderColor: '#9C27B0',
+                backgroundColor: 'rgba(156,39,176,0.08)',
+                pointRadius: [0,0,0,0,0,9],
+                pointBackgroundColor: '#9C27B0',
+                pointStyle: ['circle','circle','circle','circle','circle','diamond'],
+                fill: false,
+                borderDash: [4, 4],
+                borderWidth: 2,
+                tension: 0,
+                spanGaps: false
+            }
+        ]
+    };
+}
+
+function switchChart(komoditas) {
+    // Reset semua button
+    ['Karet','Pala','Aren'].forEach(k => {
+        const btn = document.getElementById('btn' + k);
+        btn.classList.remove('active');
+    });
+
+    // Aktifkan button yang dipilih
+    document.getElementById('btn' + komoditas).classList.add('active');
+
+    if (!summaryData[komoditas] || !chartInstance) return;
+
+    const s = summaryData[komoditas];
+    chartInstance.data = buildChartData(komoditas);
+    chartInstance.options.plugins.title.text =
+        'Tren Produksi ' + komoditas +
+        ' — DES Holt (α=' + s.alpha + ', β=' + s.beta + ')';
+    chartInstance.update();
+}
+
+function initChart() {
+    const canvas = document.getElementById('chartTren');
+    if (!canvas) return;
+
+    const ctx  = canvas.getContext('2d');
+    const data = buildChartData('Karet');
+
+    if (!data) {
+        canvas.parentElement.innerHTML =
+            '<div class="status-alert status-warning" style="margin:20px;">' +
+            '<i class="ph ph-warning"></i>' +
+            ' Data grafik belum tersedia. Jalankan notebook terlebih dahulu.</div>';
+        return;
+    }
+
+    chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: data,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                title: {
+                    display: true,
+                    text: 'Tren Produksi Karet — DES Holt' +
+                          ' (α=' + (summaryData['Karet']?.alpha || '-') +
+                          ', β=' + (summaryData['Karet']?.beta  || '-') + ')',
+                    color: '#1B4332',
+                    font: { size: 12, weight: '600' },
+                    padding: { bottom: 12 }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(27,67,50,0.92)',
+                    titleColor: 'white',
+                    bodyColor: 'rgba(255,255,255,0.85)',
+                    callbacks: {
+                        label: function(ctx) {
+                            return ctx.parsed.y !== null
+                                ? ctx.dataset.label + ': ' +
+                                  ctx.parsed.y.toFixed(4) + ' Ton'
+                                : null;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { color: 'rgba(0,0,0,0.04)' },
+                    ticks: { font: { size: 11 }, color: '#6B7280' }
+                },
+                y: {
+                    grid: { color: 'rgba(0,0,0,0.04)' },
+                    ticks: {
+                        font: { size: 11 },
+                        color: '#6B7280',
+                        callback: function(v) {
+                            return v.toLocaleString('id-ID') + ' Ton';
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+// ── HISTORY TABLE ───────────────────────────────────────────
+function renderHistory() {
+    const komoditas = document.getElementById('selectKomoditasHistory').value;
+    const tbody     = document.getElementById('historyBody');
+
+    if (!summaryData[komoditas] || !summaryData[komoditas].history) {
+        tbody.innerHTML =
+            '<tr><td colspan="6" class="text-center py-4" ' +
+            'style="color:var(--muted);">Data history belum tersedia.</td></tr>';
+        return;
+    }
+
+    const history = summaryData[komoditas].history;
+    const s       = summaryData[komoditas];
+
+    let rows = history.map(function(row) {
+        const isTrain = row.split === 'train';
+        const rowClass = isTrain ? 'history-train' : 'history-test';
+        const badge = isTrain
+            ? '<span class="akurasi-badge akurasi-baik">Training</span>'
+            : '<span class="akurasi-badge akurasi-cukup">Testing</span>';
+
+        return '<tr class="' + rowClass + '">' +
+            '<td><strong>' + row.tahun + '</strong></td>' +
+            '<td>' + badge + '</td>' +
+            '<td><strong>' + row.aktual.toFixed(4) + '</strong></td>' +
+            '<td>' + row.fitted.toFixed(4) + '</td>' +
+            '<td>' + row.level.toFixed(4) + '</td>' +
+            '<td>' + row.trend.toFixed(4) + '</td>' +
+        '</tr>';
+    }).join('');
+
+    // Baris prediksi 2025
+    rows += '<tr class="history-pred">' +
+        '<td><strong>2025</strong></td>' +
+        '<td><span class="akurasi-badge" ' +
+             'style="background:#F3E8FF;color:#6B21A8;">Prediksi</span></td>' +
+        '<td colspan="3" style="color:#9C27B0;font-weight:700;text-align:center;">' +
+             s.prediksi_2025.toFixed(4) + ' Ton</td>' +
+        '<td>—</td>' +
+    '</tr>';
+
+    tbody.innerHTML = rows;
+}
+
+// ── INIT ────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+    initChart();
+    renderHistory();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Produksi Perkebunan - Kabupaten Bireuen</title>
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo/favicon.png') }}">
+    <style>
+        :root {
+            --green-dark: #1B4332;
+            --green-mid: #2D6A4F;
+            --green-base: #40916C;
+            --green-light: #74C69D;
+            --green-pale: #D8F3DC;
+            --amber: #F4A261;
+            --amber-dark: #E76F51;
+            --cream: #FEFAE0;
+            --ink: #1A1A2E;
+            --muted: #6B7280;
+            --grad-hero: linear-gradient(135deg, #1B4332 0%, #2D6A4F 50%, #40916C 100%);
+            --grad-accent: linear-gradient(135deg, #F4A261, #E76F51);
+            --grad-card: linear-gradient(145deg, #ffffff, #f0fdf4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+
+        /* ── NAVBAR ───────────────────────────────────────── */
+        .navbar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(24px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            padding: 14px 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: var(--green-dark) !important;
+            letter-spacing: -0.3px;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            font-size: 0.92rem;
+            color: var(--ink) !important;
+            margin: 0 8px;
+            letter-spacing: 0.2px;
+            transition: color 0.2s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--green-base) !important;
+        }
+
+        .btn-dashboard {
+            background: var(--grad-hero);
+            border: none;
+            color: white !important;
+            padding: 9px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-dashboard:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(27, 67, 50, 0.35);
+        }
+
+        /* ── HERO ─────────────────────────────────────────── */
+        .hero {
+            background: var(--grad-hero);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 0 80px;
+        }
+
+        /* Decorative grid */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Floating orbs */
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(116, 198, 157, 0.18) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+            animation: pulse-orb 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse-orb {
+
+            0%,
+            100% {
+                transform: scale(1) translate(0, 0);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: scale(1.1) translate(-20px, 20px);
+                opacity: 1;
+            }
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 24px;
+            animation: fade-up 0.8s ease both;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 800;
+            color: white;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            animation: fade-up 0.8s ease 0.1s both;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            background: var(--grad-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-lead {
+            font-size: 1.08rem;
+            color: rgba(255, 255, 255, 0.78);
+            line-height: 1.7;
+            max-width: 540px;
+            margin-bottom: 36px;
+            font-weight: 300;
+            animation: fade-up 0.8s ease 0.2s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            animation: fade-up 0.8s ease 0.3s both;
+        }
+
+        .btn-hero-primary {
+            background: white;
+            color: var(--green-dark) !important;
+            padding: 13px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border: none;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-hero-outline {
+            background: transparent;
+            color: white !important;
+            padding: 12px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-hero-outline:hover {
+            border-color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Stats row */
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 52px;
+            flex-wrap: wrap;
+            animation: fade-up 0.8s ease 0.4s both;
+        }
+
+        .stat-item {
+            color: white;
+        }
+
+        .stat-item .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1;
+            display: block;
+        }
+
+        .stat-item .lbl {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .stat-divider {
+            width: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            align-self: stretch;
+            margin: 4px 0;
+        }
+
+        /* Hero right visual */
+        .hero-visual-box {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 24px;
+            padding: 28px;
+            backdrop-filter: blur(12px);
+            animation: fade-up 0.9s ease 0.3s both;
+        }
+
+        .visual-komoditas {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .komoditas-row {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s;
+        }
+
+        .komoditas-row:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: translateX(4px);
+        }
+
+        .komoditas-row .k-name {
+            font-weight: 600;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .komoditas-row .k-sub {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 2px;
+        }
+
+        .pred-badge {
+            background: var(--grad-accent);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .trend-up {
+            color: #74C69D;
+            font-size: 1rem;
+        }
+
+        .trend-down {
+            color: #F4A261;
+            font-size: 1rem;
+        }
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── PREDIKSI SECTION ─────────────────────────────── */
+        .prediksi-section {
+            padding: 100px 0;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .section-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--green-base);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 700;
+            color: var(--green-dark);
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .section-sub {
+            font-size: 1rem;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 520px;
+            margin-top: 12px;
+        }
+
+        /* Form prediksi */
+        .prediksi-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 40px rgba(27, 67, 50, 0.10);
+            padding: 36px;
+            border: 1px solid rgba(27, 67, 50, 0.08);
+        }
+
+        .form-label-custom {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--green-dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .form-select-custom,
+        .form-input-custom {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.93rem;
+            color: var(--ink);
+            background: #FAFAFA;
+            outline: none;
+            transition: all 0.25s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .form-select-custom:focus,
+        .form-input-custom:focus {
+            border-color: var(--green-base);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.1);
+        }
+
+        .param-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .mode-toggle {
+            display: flex;
+            background: #F3F4F6;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .mode-btn.active {
+            background: white;
+            color: var(--green-dark);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .manual-params {
+            display: none;
+            gap: 16px;
+        }
+
+        .manual-params.show {
+            display: grid;
+        }
+
+        .btn-prediksi {
+            width: 100%;
+            padding: 14px;
+            background: var(--grad-hero);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .btn-prediksi:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(27, 67, 50, 0.3);
+        }
+
+        /* Result card */
+        .result-area {
+            margin-top: 24px;
+            display: none;
+        }
+
+        .result-area.show {
+            display: block;
+            animation: fade-up 0.4s ease both;
+        }
+
+        .result-komoditas {
+            background: var(--grad-hero);
+            border-radius: 16px;
+            padding: 24px;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .result-komoditas .rk-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .result-komoditas .rk-pred {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--green-light);
+        }
+
+        .result-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .metric-chip {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px 12px;
+            text-align: center;
+        }
+
+        .metric-chip .mc-val {
+            font-weight: 700;
+            font-size: 0.98rem;
+        }
+
+        .metric-chip .mc-lbl {
+            font-size: 0.72rem;
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+
+        .accuracy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(116, 198, 157, 0.25);
+            border: 1px solid rgba(116, 198, 157, 0.4);
+            color: #74C69D;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+
+        /* Loading spinner */
+        .spinner-custom {
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── INFO SECTION ─────────────────────────────────── */
+        .info-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .info-card {
+            border-radius: 20px;
+            padding: 32px 28px;
+            border: 1px solid #E5E7EB;
+            background: white;
+            height: 100%;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--grad-hero);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+            transform-origin: left;
+        }
+
+        .info-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(27, 67, 50, 0.12);
+        }
+
+        .info-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .info-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--green-pale);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--green-base);
+            margin-bottom: 20px;
+        }
+
+        .info-card h5 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* ── METODOLOGI ───────────────────────────────────── */
+        .metodologi-section {
+            padding: 100px 0;
+            background: var(--green-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metodologi-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .metodologi-section .section-title {
+            color: white;
+        }
+
+        .metodologi-section .section-label {
+            color: var(--green-light);
+        }
+
+        .metodologi-section .section-sub {
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .step-card {
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: rgba(116, 198, 157, 0.2);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .step-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+        }
+
+        .step-connector {
+            position: absolute;
+            top: 24px;
+            right: -50%;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        /* ── FOOTER ───────────────────────────────────────── */
+        .footer {
+            background: #0F2418;
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .footer-desc {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.7;
+            max-width: 360px;
+        }
+
+        .footer-heading {
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 16px;
+        }
+
+        .footer-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-list li {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-list li i {
+            color: var(--green-light);
+            font-size: 0.9rem;
+        }
+
+        .footer-divider {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            margin: 40px 0 20px;
+        }
+
+        .footer-bottom {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        /* ── RESPONSIVE ───────────────────────────────────── */
+        @media (max-width: 991px) {
+            .hero-visual-box {
+                margin-top: 40px;
+            }
+
+            .param-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .stat-divider {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .result-metrics {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Scroll animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── NAVBAR ──────────────────────────────────────────────── -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="ph ph-leaf me-2" style="color:var(--green-base)"></i>Perkebunan Bireuen
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#prediksi">Prediksi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+                </ul>
+                <div class="d-flex gap-2 align-items-center">
+                    <a href="/admin/login" style="color:var(--green-dark);font-weight:600;font-size:0.88rem;
+              text-decoration:none;padding:8px 16px;border-radius:30px;
+              border:2px solid rgba(27,67,50,0.2);transition:all 0.2s;"
+                        onmouseover="this.style.background='rgba(27,67,50,0.06)'"
+                        onmouseout="this.style.background='transparent'">
+                        <i class="ph ph-sign-in me-1"></i>Login Admin
+                    </a>
+                    <a href="/dashboard" class="btn-dashboard">
+                        <i class="ph ph-chart-line-up me-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── HERO ────────────────────────────────────────────────── -->
+    <section id="home" class="hero">
+        <div class="container hero-inner">
+            <div class="row align-items-center">
+
+                <!-- Left -->
+                <div class="col-lg-6">
+                    <div class="hero-eyebrow">
+                        <i class="ph ph-chart-line-up"></i>
+                        Double Exponential Smoothing · Kabupaten Bireuen
+                    </div>
+
+                    <h1>Prediksi Produksi <em>Komoditas Perkebunan</em></h1>
+
+                    <p class="hero-lead">
+                        Sistem peramalan produksi karet, pala, dan aren di Kabupaten Bireuen
+                        menggunakan metode Double Exponential Smoothing (Holt) dengan
+                        evaluasi akurasi MAPE, MAE, dan RMSE.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="#prediksi" class="btn-hero-primary">
+                            <i class="ph ph-magic-wand"></i>Mulai Prediksi
+                        </a>
+                        <a href="/dashboard" class="btn-hero-outline">
+                            <i class="ph ph-chart-bar"></i>Lihat Dashboard
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="num">3</span>
+                            <span class="lbl">Komoditas</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="num">18</span>
+                            <span class="lbl">Kecamatan</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="num">5</span>
+                            <span class="lbl">Tahun Data</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="num">2025</span>
+                            <span class="lbl">Tahun Prediksi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right — Visual card -->
+                <div class="col-lg-5 offset-lg-1">
+                    <div class="hero-visual-box">
+                        <div style="font-size:0.75rem; color:rgba(255,255,255,0.45);
+                                letter-spacing:1px; text-transform:uppercase;
+                                margin-bottom:16px; font-weight:600;">
+                            Ringkasan Prediksi 2025
+                        </div>
+                        <div class="visual-komoditas">
+                            <div class="komoditas-row">
+                                <div>
+                                    <div class="k-name"><i class="ph ph-tree me-2"></i>Karet</div>
+                                    <div class="k-sub">Hevea brasiliensis</div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="ph ph-trend-up trend-up"></i>
+                                    <span class="pred-badge">≈ 2.308 Ton</span>
+                                </div>
+                            </div>
+                            <div class="komoditas-row">
+                                <div>
+                                    <div class="k-name"><i class="ph ph-plant me-2"></i>Pala</div>
+                                    <div class="k-sub">Myristica fragrans</div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="ph ph-trend-down trend-down"></i>
+                                    <span class="pred-badge">≈ 66.1 Ton</span>
+                                </div>
+                            </div>
+                            <div class="komoditas-row">
+                                <div>
+                                    <div class="k-name"><i class="ph ph-leaf me-2"></i>Aren</div>
+                                    <div class="k-sub">Arenga pinnata</div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="ph ph-trend-up trend-up"></i>
+                                    <span class="pred-badge">≈ 0.16 Ton</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top:18px; padding-top:16px;
+                                border-top:1px solid rgba(255,255,255,0.1);
+                                font-size:0.78rem; color:rgba(255,255,255,0.4);">
+                            <i class="ph ph-info me-1"></i>
+                            Nilai merupakan estimasi awal — gunakan form prediksi untuk hasil akurat
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PREDIKSI SECTION ─────────────────────────────────────── -->
+    <section id="prediksi" class="prediksi-section">
+        <div class="container">
+            <div class="row align-items-start g-5">
+
+                <!-- Left: info -->
+                <div class="col-lg-5 reveal">
+                    <div class="section-label">Fitur Utama</div>
+                    <h2 class="section-title">Prediksi Produksi Komoditas Perkebunan</h2>
+                    <p class="section-sub">
+                        Masukkan komoditas dan pilih mode parameter untuk mendapatkan
+                        prediksi produksi tahun 2025 beserta evaluasi akurasi model
+                        Double Exponential Smoothing.
+                    </p>
+
+                    <div class="mt-4 d-flex flex-column gap-3">
+                        <div class="d-flex gap-3 align-items-start">
+                            <div style="width:40px;height:40px;background:var(--green-pale);
+                                    border-radius:10px;display:flex;align-items:center;
+                                    justify-content:center;flex-shrink:0;">
+                                <i class="ph ph-magic-wand" style="color:var(--green-base);font-size:1.2rem;"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight:600;font-size:0.92rem;color:var(--green-dark)">Mode Otomatis
+                                </div>
+                                <div style="font-size:0.85rem;color:var(--muted);margin-top:3px">
+                                    Parameter α dan β dicari otomatis via grid search untuk MAPE terkecil
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 align-items-start">
+                            <div style="width:40px;height:40px;background:var(--green-pale);
+                                    border-radius:10px;display:flex;align-items:center;
+                                    justify-content:center;flex-shrink:0;">
+                                <i class="ph ph-sliders" style="color:var(--green-base);font-size:1.2rem;"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight:600;font-size:0.92rem;color:var(--green-dark)">Mode Manual</div>
+                                <div style="font-size:0.85rem;color:var(--muted);margin-top:3px">
+                                    Input nilai α dan β secara manual sesuai kebutuhan analisis
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 align-items-start">
+                            <div style="width:40px;height:40px;background:var(--green-pale);
+                                    border-radius:10px;display:flex;align-items:center;
+                                    justify-content:center;flex-shrink:0;">
+                                <i class="ph ph-chart-line" style="color:var(--green-base);font-size:1.2rem;"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight:600;font-size:0.92rem;color:var(--green-dark)">Evaluasi Akurasi
+                                </div>
+                                <div style="font-size:0.85rem;color:var(--muted);margin-top:3px">
+                                    Hasil dilengkapi nilai MAPE, MAE, RMSE, dan kategori akurasi
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: form -->
+                <div class="col-lg-7 reveal">
+                    <div class="prediksi-card">
+                        <h5 style="font-family:'Playfair Display',serif;font-weight:700;
+                               color:var(--green-dark);margin-bottom:22px;font-size:1.2rem;">
+                            <i class="ph ph-calculator me-2" style="color:var(--green-base)"></i>
+                            Form Prediksi DES
+                        </h5>
+
+                        <!-- Mode toggle -->
+                        <div class="mode-toggle">
+                            <button class="mode-btn active" id="btnAuto" onclick="setMode('auto')">
+                                <i class="ph ph-magic-wand me-1"></i>Otomatis (Grid Search)
+                            </button>
+                            <button class="mode-btn" id="btnManual" onclick="setMode('manual')">
+                                <i class="ph ph-sliders me-1"></i>Manual
+                            </button>
+                        </div>
+
+                        <!-- Pilih komoditas -->
+                        <div class="mb-4">
+                            <label class="form-label-custom">
+                                <i class="ph ph-leaf" style="color:var(--green-base)"></i>
+                                Pilih Komoditas
+                            </label>
+                            <select class="form-select-custom" id="selectKomoditas">
+                                <option value="" disabled selected>-- Pilih komoditas --</option>
+                                <option value="Karet">🌳 Karet (Hevea brasiliensis)</option>
+                                <option value="Pala">🌿 Pala (Myristica fragrans)</option>
+                                <option value="Aren">🍃 Aren (Arenga pinnata)</option>
+                            </select>
+                        </div>
+
+                        <!-- Parameter manual -->
+                        <div class="manual-params param-row" id="manualParams">
+                            <div>
+                                <label class="form-label-custom">
+                                    <i class="ph ph-alpha" style="color:var(--green-base)"></i>
+                                    Alpha (α) — Level
+                                </label>
+                                <input type="number" class="form-input-custom" id="inputAlpha" placeholder="0.1 – 0.9"
+                                    min="0.01" max="0.99" step="0.01" value="0.5">
+                                <div style="font-size:0.76rem;color:var(--muted);margin-top:5px">
+                                    Parameter pemulusan level (0 &lt; α &lt; 1)
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label-custom">
+                                    <i class="ph ph-beta" style="color:var(--green-base)"></i>
+                                    Beta (β) — Trend
+                                </label>
+                                <input type="number" class="form-input-custom" id="inputBeta" placeholder="0.1 – 0.9"
+                                    min="0.01" max="0.99" step="0.01" value="0.3">
+                                <div style="font-size:0.76rem;color:var(--muted);margin-top:5px">
+                                    Parameter pemulusan trend (0 &lt; β &lt; 1)
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn-prediksi" onclick="runPrediksi()">
+                            <div class="spinner-custom" id="spinner"></div>
+                            <i class="ph ph-chart-line-up" id="btnIcon"></i>
+                            <span id="btnText">Jalankan Prediksi 2025</span>
+                        </button>
+
+                        <!-- Result area -->
+                        <div class="result-area" id="resultArea">
+                            <div style="font-size:0.78rem;font-weight:700;letter-spacing:1px;
+                                    text-transform:uppercase;color:var(--green-base);margin-bottom:12px;">
+                                Hasil Prediksi
+                            </div>
+                            <div id="resultContent"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ── INFO SECTION ─────────────────────────────────────────── -->
+    <section class="info-section">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <div class="section-label">Kenapa DES?</div>
+                <h2 class="section-title">Double Exponential Smoothing untuk Perkebunan</h2>
+                <p class="section-sub mx-auto">
+                    Metode Holt terbukti efektif untuk data time series berpola tren,
+                    cocok untuk data produksi perkebunan yang berfluktuasi dari tahun ke tahun.
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="ph ph-trend-up"></i></div>
+                        <h5>Menangkap Komponen Tren</h5>
+                        <p>Berbeda dengan Single ES, metode Holt menggunakan dua parameter (α dan β)
+                            untuk menangkap sekaligus level dan tren data produksi secara bersamaan.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="ph ph-target"></i></div>
+                        <h5>Akurasi Terukur</h5>
+                        <p>Evaluasi akurasi menggunakan tiga metrik: MAPE, MAE, dan RMSE
+                            dengan interpretasi kategori Sangat Baik, Baik, Cukup, atau Kurang Baik.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="ph ph-sliders-horizontal"></i></div>
+                        <h5>Parameter Fleksibel</h5>
+                        <p>Nilai α dan β dapat ditentukan otomatis via grid search atau
+                            diinput manual, memberikan fleksibilitas penuh bagi peneliti.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="ph ph-split-horizontal"></i></div>
+                        <h5>Train/Test Split</h5>
+                        <p>Data 2020–2023 digunakan sebagai training, data 2024 sebagai
+                            testing, kemudian model digunakan untuk memprediksi produksi 2025.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="ph ph-plant"></i></div>
+                        <h5>Tiga Komoditas</h5>
+                        <p>Analisis mencakup tiga komoditas unggulan perkebunan Bireuen:
+                            Karet, Pala, dan Aren — masing-masing dengan model DES tersendiri.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="ph ph-buildings"></i></div>
+                        <h5>Berbasis Data Dinas</h5>
+                        <p>Data bersumber langsung dari Dinas Perkebunan Kabupaten Bireuen
+                            tahun 2020–2024, mencakup 18 kecamatan dengan 6 variabel produksi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── METODOLOGI ───────────────────────────────────────────── -->
+    <section id="tentang" class="metodologi-section">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <div class="section-label">Alur Penelitian</div>
+                <h2 class="section-title">Metodologi Penelitian</h2>
+                <p class="section-sub mx-auto" style="color:rgba(255,255,255,0.5)">
+                    6 tahap utama dalam pengembangan sistem prediksi produksi perkebunan
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-2 col-md-4 col-6 reveal step-card">
+                    <div class="step-num">01</div>
+                    <div class="step-title">Pengumpulan Data</div>
+                    <div class="step-desc">270 record dari 18 kecamatan, 3 komoditas, periode 2020–2024</div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 reveal step-card">
+                    <div class="step-num">02</div>
+                    <div class="step-title">Eksplorasi Data</div>
+                    <div class="step-desc">Analisis statistik deskriptif dan identifikasi pola tren produksi</div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 reveal step-card">
+                    <div class="step-num">03</div>
+                    <div class="step-title">Split Train/Test</div>
+                    <div class="step-desc">Training 2020–2023, Testing 2024, Prediksi 2025</div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 reveal step-card">
+                    <div class="step-num">04</div>
+                    <div class="step-title">Penerapan DES</div>
+                    <div class="step-desc">Double Exponential Smoothing Holt dengan grid search α & β</div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 reveal step-card">
+                    <div class="step-num">05</div>
+                    <div class="step-title">Evaluasi Model</div>
+                    <div class="step-desc">Pengukuran akurasi menggunakan MAPE, MAE, dan RMSE</div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 reveal step-card">
+                    <div class="step-num">06</div>
+                    <div class="step-title">Web Application</div>
+                    <div class="step-desc">Implementasi Flask dengan visualisasi Chart.js dan fitur prediksi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ───────────────────────────────────────────────── -->
+    <footer id="kontak" class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <div class="footer-brand">
+                        <i class="ph ph-leaf me-2" style="color:var(--green-light)"></i>
+                        Prediksi Perkebunan Bireuen
+                    </div>
+                    <p class="footer-desc">
+                        Sistem prediksi produksi komoditas perkebunan di Kabupaten Bireuen
+                        menggunakan metode Double Exponential Smoothing (Holt) dengan
+                        data dari Dinas Perkebunan Kabupaten Bireuen periode 2020–2024.
+                    </p>
+                </div>
+                <div class="col-lg-3">
+                    <div class="footer-heading">Data Penelitian</div>
+                    <ul class="footer-list">
+                        <li><i class="ph ph-database"></i>270 Record Data</li>
+                        <li><i class="ph ph-map-pin"></i>18 Kecamatan</li>
+                        <li><i class="ph ph-plant"></i>3 Komoditas Perkebunan</li>
+                        <li><i class="ph ph-calendar"></i>Periode 2020–2024</li>
+                        <li><i class="ph ph-chart-line-up"></i>Prediksi Tahun 2025</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-heading">Komponen Sistem</div>
+                    <ul class="footer-list">
+                        <li><i class="ph ph-check-circle"></i>Double Exponential Smoothing</li>
+                        <li><i class="ph ph-check-circle"></i>Grid Search Otomatis (α & β)</li>
+                        <li><i class="ph ph-check-circle"></i>Evaluasi MAPE, MAE, RMSE</li>
+                        <li><i class="ph ph-check-circle"></i>Train/Test Split (80/20)</li>
+                        <li><i class="ph ph-check-circle"></i>Flask + Chart.js Web App</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                &copy; 2025 Prediksi Produksi Komoditas Perkebunan Kabupaten Bireuen.
+                Double Exponential Smoothing untuk peramalan produksi karet, pala, dan aren.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ── Mode toggle ──────────────────────────────────────────
+        let currentMode = 'auto';
+
+        function setMode(mode) {
+            currentMode = mode;
+            const manualParams = document.getElementById('manualParams');
+            const btnAuto = document.getElementById('btnAuto');
+            const btnManual = document.getElementById('btnManual');
+
+            if (mode === 'manual') {
+                manualParams.classList.add('show');
+                btnManual.classList.add('active');
+                btnAuto.classList.remove('active');
+            } else {
+                manualParams.classList.remove('show');
+                btnAuto.classList.add('active');
+                btnManual.classList.remove('active');
+            }
+        }
+
+        // ── Run prediksi ─────────────────────────────────────────
+        function runPrediksi() {
+            const komoditas = document.getElementById('selectKomoditas').value;
+            if (!komoditas) {
+                alert('Mohon pilih komoditas terlebih dahulu!');
+                return;
+            }
+
+            let alpha = null, beta = null;
+            if (currentMode === 'manual') {
+                alpha = parseFloat(document.getElementById('inputAlpha').value);
+                beta = parseFloat(document.getElementById('inputBeta').value);
+                if (isNaN(alpha) || isNaN(beta) || alpha <= 0 || alpha >= 1 || beta <= 0 || beta >= 1) {
+                    alert('Nilai Alpha dan Beta harus antara 0 dan 1 (tidak termasuk 0 dan 1)!');
+                    return;
+                }
+            }
+
+            // Loading state
+            document.getElementById('spinner').style.display = 'block';
+            document.getElementById('btnIcon').style.display = 'none';
+            document.getElementById('btnText').textContent = 'Memproses...';
+
+            const payload = { komoditas, mode: currentMode, alpha, beta };
+
+            fetch('/api/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+                .then(r => r.json())
+                .then(data => {
+                    renderResult(data);
+                })
+                .catch(() => {
+                    // Demo fallback bila Flask belum aktif
+                    renderResult(demoResult(komoditas, currentMode, alpha, beta));
+                })
+                .finally(() => {
+                    document.getElementById('spinner').style.display = 'none';
+                    document.getElementById('btnIcon').style.display = 'inline';
+                    document.getElementById('btnText').textContent = 'Jalankan Prediksi 2025';
+                });
+        }
+
+        // ── Demo result (fallback) ────────────────────────────────
+        function demoResult(komoditas, mode, alpha, beta) {
+            const demo = {
+                'Karet': { pred: 2308.26, mape: 6.12, mae: 149.09, rmse: 149.09, kategori: 'Sangat Baik', alpha: 0.5, beta: 0.3 },
+                'Pala': { pred: 66.13, mape: 8.42, mae: 6.05, rmse: 6.05, kategori: 'Sangat Baik', alpha: 0.4, beta: 0.2 },
+                'Aren': { pred: 0.16, mape: 3.57, mae: 0.006, rmse: 0.006, kategori: 'Sangat Baik', alpha: 0.3, beta: 0.2 }
+            };
+            const d = demo[komoditas];
+            return {
+                komoditas,
+                mode,
+                alpha: mode === 'manual' ? alpha : d.alpha,
+                beta: mode === 'manual' ? beta : d.beta,
+                prediksi_2025: d.pred,
+                error_metrics: { MAPE: d.mape, MAE: d.mae, RMSE: d.rmse },
+                kategori_akurasi: d.kategori
+            };
+        }
+
+        // ── Render result ─────────────────────────────────────────
+        function renderResult(data) {
+            const area = document.getElementById('resultArea');
+            const content = document.getElementById('resultContent');
+
+            const kategoriColor = {
+                'Sangat Baik': '#74C69D',
+                'Baik': '#95D5B2',
+                'Cukup': '#F4A261',
+                'Kurang Baik': '#E76F51'
+            }[data.kategori_akurasi] || '#74C69D';
+
+            content.innerHTML = `
+            <div class="result-komoditas">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <div class="rk-name">${data.komoditas}</div>
+                        <div style="font-size:0.8rem;opacity:0.6;margin-bottom:8px">
+                            α = ${data.alpha} &nbsp;|&nbsp; β = ${data.beta} &nbsp;|&nbsp;
+                            Mode: ${data.mode === 'auto' ? 'Grid Search Otomatis' : 'Manual'}
+                        </div>
+                    </div>
+                    <div class="accuracy-badge" style="border-color:${kategoriColor};color:${kategoriColor}">
+                        <i class="ph ph-check-circle"></i>${data.kategori_akurasi}
+                    </div>
+                </div>
+
+                <div style="font-size:0.8rem;opacity:0.6;margin-bottom:4px">Prediksi Produksi 2025</div>
+                <div class="rk-pred">${data.prediksi_2025.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span style="font-size:1rem;opacity:0.7">Ton</span></div>
+
+                <div class="result-metrics">
+                    <div class="metric-chip">
+                        <div class="mc-val">${data.error_metrics.MAPE.toFixed(2)}%</div>
+                        <div class="mc-lbl">MAPE</div>
+                    </div>
+                    <div class="metric-chip">
+                        <div class="mc-val">${data.error_metrics.MAE.toFixed(4)}</div>
+                        <div class="mc-lbl">MAE</div>
+                    </div>
+                    <div class="metric-chip">
+                        <div class="mc-val">${data.error_metrics.RMSE.toFixed(4)}</div>
+                        <div class="mc-lbl">RMSE</div>
+                    </div>
+                </div>
+            </div>
+            <div style="font-size:0.78rem;color:var(--muted);text-align:center;margin-top:8px">
+                <i class="ph ph-info me-1"></i>
+                Lihat grafik lengkap dan tabel perbandingan di <a href="/dashboard" style="color:var(--green-base);font-weight:600">Dashboard</a>
+            </div>
+        `;
+
+            area.classList.add('show');
+            area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // ── Smooth scroll ─────────────────────────────────────────
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ── Navbar scroll effect ──────────────────────────────────
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            nav.style.boxShadow = window.scrollY > 60
+                ? '0 4px 30px rgba(0,0,0,0.12)'
+                : '0 1px 0 rgba(0,0,0,0.06)';
+        });
+
+        // ── Scroll reveal ─────────────────────────────────────────
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+
+</html>

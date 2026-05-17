@@ -1,0 +1,18 @@
+No,No.Rawat,Nama Pasien,Jenis Kelamin,Status Daftar,Umur,Poliklinik,Diagnosa Utama,Umur_Numerik,Jenis_Kelamin_Encoded,Status_Daftar_Encoded,ISPA_Severity
+13,2024/10/01/000342,SALMAWATI YUNUS ( 110356 ),Perempuan,Lama,47 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",47.0,0,0,Ringan
+59,2024/10/02/000168,MAHDI ( 287512 ),Laki-Laki,Lama,65 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",65.0,1,0,Berat
+143,2024/10/04/000362,RUSLI A.GANI ( 920453 ),Laki-Laki,Lama,73 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",73.0,1,0,Berat
+149,2024/10/07/000031,FAISAL ( 423474 ),Laki-Laki,Lama,47 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",47.0,1,0,Ringan
+233,2024/10/08/000583,TAUFIT A RAHMAN ( 920551 ),Laki-Laki,Lama,56 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",56.0,1,0,Ringan
+248,2024/10/08/000740,FATIMAH AHMAD ( 372553 ),Perempuan,Lama,71 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",71.0,0,0,Berat
+265,2024/10/09/001242,MUAZZIN ( 919829 ),Laki-Laki,Lama,26 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",26.0,1,0,Ringan
+328,2024/10/11/000450,LATIFAH AHMAD ( 252242 ),Perempuan,Lama,77 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",77.0,0,0,Berat
+403,2024/10/15/000557,TAUFIT A RAHMAN ( 920551 ),Laki-Laki,Lama,56 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",56.0,1,0,Ringan
+452,2024/10/17/000248,ABBAS ( 921109 ),Laki-Laki,Lama,45 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",45.0,1,0,Ringan
+499,2024/10/18/000379,BASYIRUDDIN ( 921088 ),Laki-Laki,Lama,64 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",64.0,1,0,Berat
+501,2024/10/18/000447,RUSLI A.GANI ( 920453 ),Laki-Laki,Lama,73 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",73.0,1,0,Berat
+503,2024/10/21/000042,YUNI BAZILLA ( 392187 ),Perempuan,Lama,27 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",27.0,0,0,Ringan
+560,2024/10/22/000433,SALMAWATI YUNUS ( 110356 ),Perempuan,Lama,47 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",47.0,0,0,Ringan
+712,2024/10/28/000515,UMAR ARAHMAN ( 365734 ),Laki-Laki,Lama,76 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",76.0,1,0,Berat
+744,2024/10/29/000478,SALMAWATI YUNUS ( 110356 ),Perempuan,Lama,47 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",47.0,0,0,Ringan
+779,2024/10/30/000318,ROSMANI UMAR ( 242556 ),Perempuan,Lama,64 Th,POLI PARU,"Pneumonia, organism unspecified (J18)",64.0,0,0,Berat

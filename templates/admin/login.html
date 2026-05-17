@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Prediksi Produksi Perkebunan Kabupaten Bireuen</title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo/favicon.png') }}">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #1B4332;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background grid */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+
+        /* Orb decoratif */
+        body::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle,
+                rgba(116,198,157,0.15) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+            animation: pulse-orb 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .orb-bottom {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle,
+                rgba(244,162,97,0.10) 0%, transparent 70%);
+            bottom: -80px;
+            left: -80px;
+            border-radius: 50%;
+            animation: pulse-orb 10s ease-in-out infinite reverse;
+            pointer-events: none;
+        }
+
+        @keyframes pulse-orb {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50%       { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* ── CARD ────────────────────────────────────────── */
+        .login-card {
+            background: rgba(255,255,255,0.97);
+            border-radius: 28px;
+            box-shadow:
+                0 32px 80px rgba(0,0,0,0.25),
+                0 0 0 1px rgba(255,255,255,0.1);
+            width: 100%;
+            max-width: 440px;
+            padding: 44px 40px 36px;
+            position: relative;
+            overflow: hidden;
+            animation: slide-up 0.7s cubic-bezier(0.22,1,0.36,1) both;
+        }
+
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(40px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0)   scale(1); }
+        }
+
+        /* Top accent bar */
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg,
+                #1B4332, #40916C, #F4A261, #40916C, #1B4332);
+            background-size: 300% 100%;
+            animation: bar-shift 4s ease infinite;
+        }
+
+        @keyframes bar-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50%       { background-position: 100% 50%; }
+        }
+
+        /* ── HEADER ──────────────────────────────────────── */
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo-wrap {
+            width: 76px;
+            height: 76px;
+            background: linear-gradient(135deg, #1B4332, #2D6A4F);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            box-shadow: 0 12px 32px rgba(27,67,50,0.4);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                rgba(255,255,255,0.15) 0%, transparent 60%);
+        }
+
+        .logo-wrap:hover {
+            transform: rotate(8deg) scale(1.08);
+        }
+
+        .logo-wrap i {
+            font-size: 2.4rem;
+            color: white;
+            z-index: 2;
+        }
+
+        .login-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1B4332, #40916C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .login-header p {
+            font-size: 0.87rem;
+            color: #6B7280;
+            line-height: 1.6;
+        }
+
+        /* ── ALERT ───────────────────────────────────────── */
+        .alert {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            animation: shake 0.4s ease;
+        }
+
+        .alert-danger {
+            background: #FEF2F2;
+            color: #DC2626;
+            border: 1px solid #FECACA;
+        }
+
+        .alert-success {
+            background: #F0FDF4;
+            color: #16A34A;
+            border: 1px solid #BBF7D0;
+        }
+
+        .alert-warning {
+            background: #FFFBEB;
+            color: #D97706;
+            border: 1px solid #FDE68A;
+        }
+
+        .alert-info {
+            background: #EFF6FF;
+            color: #2563EB;
+            border: 1px solid #BFDBFE;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25%       { transform: translateX(-6px); }
+            75%       { transform: translateX(6px); }
+        }
+
+        /* ── FORM ────────────────────────────────────────── */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1B4332;
+            margin-bottom: 8px;
+            letter-spacing: 0.2px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap .icon-left {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9CA3AF;
+            font-size: 1.1rem;
+            transition: color 0.25s;
+            pointer-events: none;
+        }
+
+        .input-wrap .icon-right {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9CA3AF;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: color 0.25s;
+            z-index: 2;
+        }
+
+        .input-wrap .icon-right:hover {
+            color: #1B4332;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 42px 13px 42px;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.93rem;
+            color: #111827;
+            background: #FAFAFA;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #40916C;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(64,145,108,0.12);
+        }
+
+        .form-group input:focus ~ .icon-left,
+        .input-wrap:focus-within .icon-left {
+            color: #40916C;
+        }
+
+        /* ── BUTTON ──────────────────────────────────────── */
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1B4332, #2D6A4F);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg,
+                transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-login:hover::before { left: 100%; }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(27,67,50,0.35);
+        }
+
+        .btn-login:active { transform: translateY(0); }
+
+        .btn-login.loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        /* spinner inside button */
+        .btn-spinner {
+            display: none;
+            width: 18px; height: 18px;
+            border: 2px solid rgba(255,255,255,0.35);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ── FOOTER INFO ─────────────────────────────────── */
+        .footer-info {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #F3F4F6;
+            text-align: center;
+        }
+
+        .footer-info p {
+            font-size: 0.8rem;
+            color: #9CA3AF;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .tech-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 11px;
+            background: rgba(27,67,50,0.07);
+            color: #2D6A4F;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: all 0.25s;
+        }
+
+        .tech-chip:hover {
+            background: rgba(27,67,50,0.14);
+            transform: translateY(-2px);
+        }
+
+        .tech-chip i { font-size: 0.9rem; }
+
+        /* Komoditas badges */
+        .komoditas-badges {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .k-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .k-badge:hover { transform: scale(1.05); }
+
+        .k-karet {
+            background: rgba(27,67,50,0.1);
+            color: #1B4332;
+            border: 1px solid rgba(27,67,50,0.2);
+        }
+
+        .k-pala {
+            background: rgba(244,162,97,0.15);
+            color: #C2410C;
+            border: 1px solid rgba(244,162,97,0.3);
+        }
+
+        .k-aren {
+            background: rgba(64,145,108,0.12);
+            color: #065F46;
+            border: 1px solid rgba(64,145,108,0.25);
+        }
+
+        /* ── RESPONSIVE ──────────────────────────────────── */
+        @media (max-width: 480px) {
+            .login-card { padding: 36px 24px 28px; }
+            .login-header h2 { font-size: 1.45rem; }
+            .logo-wrap { width: 66px; height: 66px; }
+            .logo-wrap i { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb-bottom"></div>
+
+    <div class="login-card">
+
+        <!-- Header -->
+        <div class="login-header">
+            <div class="logo-wrap">
+                <i class="ph ph-chart-line-up"></i>
+            </div>
+            <h2>Prediksi Perkebunan<br>Kabupaten Bireuen</h2>
+            <p>Sistem Prediksi Produksi Komoditas Perkebunan<br>menggunakan Double Exponential Smoothing</p>
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <i class="ph ph-{% if category == 'danger' %}warning-circle{% elif category == 'success' %}check-circle{% elif category == 'warning' %}warning{% else %}info{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Form -->
+        <form action="{{ url_for('login') }}" method="POST" id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div class="input-wrap">
+                    <i class="ph ph-user icon-left"></i>
+                    <input type="text" id="username" name="username"
+                           placeholder="Masukkan username" required autocomplete="username">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <i class="ph ph-lock icon-left"></i>
+                    <input type="password" id="password" name="password"
+                           placeholder="Masukkan password" required autocomplete="current-password">
+                    <i class="ph ph-eye icon-right" id="togglePass" title="Tampilkan password"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login" id="loginBtn">
+                <span id="btnText">Masuk ke Dashboard</span>
+                <div class="btn-spinner" id="btnSpinner"></div>
+            </button>
+        </form>
+
+        <!-- Footer -->
+        <div class="footer-info">
+            <p>Sistem prediksi berbasis metode peramalan time series<br>
+               dengan evaluasi akurasi MAPE, MAE, dan RMSE</p>
+
+            <div class="tech-stack">
+                <div class="tech-chip">
+                    <i class="ph ph-chart-line-up"></i>
+                    <span>DES Holt</span>
+                </div>
+                <div class="tech-chip">
+                    <i class="ph ph-trend-up"></i>
+                    <span>Forecasting</span>
+                </div>
+                <div class="tech-chip">
+                    <i class="ph ph-flask"></i>
+                    <span>Flask</span>
+                </div>
+                <div class="tech-chip">
+                    <i class="ph ph-chart-bar"></i>
+                    <span>Analytics</span>
+                </div>
+            </div>
+
+            <div class="komoditas-badges">
+                <span class="k-badge k-karet">🌳 Karet</span>
+                <span class="k-badge k-pala">🌿 Pala</span>
+                <span class="k-badge k-aren">🍃 Aren</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // ── Auto-hide flash alerts ───────────────────
+            document.querySelectorAll('.alert').forEach(function (alert) {
+                setTimeout(function () {
+                    alert.style.transition = 'opacity 0.5s, transform 0.5s';
+                    alert.style.opacity    = '0';
+                    alert.style.transform  = 'translateY(-8px)';
+                    setTimeout(function () { alert.remove(); }, 500);
+                }, 5000);
+            });
+
+            // ── Toggle password visibility ───────────────
+            const togglePass = document.getElementById('togglePass');
+            const passInput  = document.getElementById('password');
+
+            togglePass.addEventListener('click', function () {
+                const isPass = passInput.type === 'password';
+                passInput.type      = isPass ? 'text' : 'password';
+                this.className      = isPass
+                    ? 'ph ph-eye-slash icon-right'
+                    : 'ph ph-eye icon-right';
+            });
+
+            // ── Loading state on submit ──────────────────
+            document.getElementById('loginForm').addEventListener('submit', function () {
+                const btn     = document.getElementById('loginBtn');
+                const text    = document.getElementById('btnText');
+                const spinner = document.getElementById('btnSpinner');
+
+                btn.classList.add('loading');
+                text.style.display    = 'none';
+                spinner.style.display = 'block';
+
+                // Reset jika lama tidak respons
+                setTimeout(function () {
+                    btn.classList.remove('loading');
+                    text.style.display    = 'block';
+                    spinner.style.display = 'none';
+                }, 10000);
+            });
+
+            // ── Focus effect pada input ──────────────────
+            document.querySelectorAll('.form-group input').forEach(function (input) {
+                input.addEventListener('focus', function () {
+                    this.closest('.input-wrap').style.transform = 'scale(1.01)';
+                });
+                input.addEventListener('blur', function () {
+                    this.closest('.input-wrap').style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

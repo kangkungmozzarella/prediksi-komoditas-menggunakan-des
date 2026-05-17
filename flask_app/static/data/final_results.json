@@ -1,0 +1,50 @@
+{
+  "project_info": {
+    "judul": "Prediksi Produksi Komoditas Perkebunan di Kabupaten Bireuen",
+    "metode": "Double Exponential Smoothing (Holt)",
+    "komoditas": [
+      "Karet",
+      "Pala",
+      "Aren"
+    ],
+    "periode": "2020 - 2024",
+    "tahun_pred": 2025,
+    "split": {
+      "train": [
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "test": [
+        2024
+      ]
+    }
+  },
+  "hasil_prediksi_2025": {
+    "Karet": 2594.6139,
+    "Pala": 72.1583,
+    "Aren": 0.262
+  },
+  "evaluasi": {
+    "Karet": {
+      "MAPE": 0.5356,
+      "MAE": 12.3619,
+      "RMSE": 12.3619,
+      "kategori": "Sangat Baik"
+    },
+    "Pala": {
+      "MAPE": 0.9307,
+      "MAE": 0.6155,
+      "RMSE": 0.6155,
+      "kategori": "Sangat Baik"
+    },
+    "Aren": {
+      "MAPE": 125.25,
+      "MAE": 0.2004,
+      "RMSE": 0.2004,
+      "kategori": "Kurang Baik"
+    }
+  },
+  "completed_at": "2026-05-17T10:20:19.455912"
+}

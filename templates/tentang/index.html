@@ -1,0 +1,788 @@
+{% extends "layouts/main_layout.html" %}
+
+{% block title %}Tentang Penelitian - Prediksi Produksi Perkebunan Kabupaten Bireuen{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --green-dark:  #1B4332;
+        --green-mid:   #2D6A4F;
+        --green-base:  #40916C;
+        --green-light: #74C69D;
+        --green-pale:  #D8F3DC;
+        --amber:       #F4A261;
+        --muted:       #6B7280;
+    }
+
+    .card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        border: none;
+        border-radius: 16px;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(27,67,50,0.12);
+    }
+
+    .card-header {
+        border-radius: 16px 16px 0 0 !important;
+        border: none;
+        font-weight: 600;
+        padding: 16px 20px;
+    }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero-section {
+        background: linear-gradient(135deg, #1B4332, #2D6A4F, #40916C);
+        color: white;
+        border-radius: 20px;
+        padding: 3rem 2rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+        background-size: 40px 40px;
+        pointer-events: none;
+    }
+
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        width: 400px; height: 400px;
+        background: radial-gradient(circle, rgba(116,198,157,0.15) 0%, transparent 70%);
+        top: -80px; right: -80px;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-title {
+        font-size: clamp(1.6rem, 3vw, 2.4rem);
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        opacity: 0.85;
+        line-height: 1.7;
+        margin-bottom: 24px;
+    }
+
+    .hero-chips {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .hero-chip {
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.25);
+        color: white;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* ── STATS BOX ────────────────────────────────────── */
+    .stats-box {
+        background: white;
+        border-radius: 12px;
+        padding: 18px 14px;
+        text-align: center;
+        box-shadow: 0 4px 14px rgba(27,67,50,0.08);
+        border: 1px solid #E5E7EB;
+        transition: transform 0.2s;
+    }
+
+    .stats-box:hover { transform: translateY(-3px); }
+
+    .stats-box .s-val {
+        font-size: 1.7rem;
+        font-weight: 700;
+        line-height: 1;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .stats-box .s-lbl {
+        font-size: 0.78rem;
+        color: var(--muted);
+        font-weight: 500;
+    }
+
+    /* ── CARD HEADERS ─────────────────────────────────── */
+    .bg-grad-green   { background: linear-gradient(135deg, #1B4332, #2D6A4F); }
+    .bg-grad-blue    { background: linear-gradient(135deg, #1E3A5F, #2563EB); }
+    .bg-grad-amber   { background: linear-gradient(135deg, #92400E, #F59E0B); }
+    .bg-grad-teal    { background: linear-gradient(135deg, #134E4A, #0D9488); }
+    .bg-grad-slate   { background: linear-gradient(135deg, #1E293B, #475569); }
+    .bg-grad-success { background: linear-gradient(135deg, #14532D, #16A34A); }
+
+    /* ── KOMODITAS CARD ───────────────────────────────── */
+    .komoditas-card {
+        background: linear-gradient(135deg, #1B4332, #2D6A4F);
+        border-radius: 14px;
+        padding: 20px;
+        color: white;
+        height: 100%;
+        transition: transform 0.2s;
+    }
+
+    .komoditas-card:hover { transform: translateY(-4px); }
+
+    .komoditas-card .kc-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .komoditas-card .kc-name {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .komoditas-card .kc-latin {
+        font-size: 0.78rem;
+        opacity: 0.6;
+        font-style: italic;
+        margin-bottom: 14px;
+    }
+
+    .komoditas-card .kc-val {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #74C69D;
+    }
+
+    .komoditas-card .kc-unit {
+        font-size: 0.8rem;
+        opacity: 0.7;
+    }
+
+    .kc-stats {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .kc-stat { flex: 1; }
+    .kc-stat .ks-val { font-size: 0.85rem; font-weight: 700; color: white; }
+    .kc-stat .ks-lbl { font-size: 0.68rem; opacity: 0.6; color: white; margin-top: 2px; }
+
+    /* ── PARAM CHIP ───────────────────────────────────── */
+    .param-chip {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255,255,255,0.2);
+        border: 1px solid rgba(255,255,255,0.35);
+        color: white;
+        padding: 3px 9px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        font-family: monospace;
+    }
+
+    .param-chip-dark {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(27,67,50,0.08);
+        border: 1px solid rgba(27,67,50,0.2);
+        color: var(--green-dark);
+        padding: 3px 9px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        font-family: monospace;
+    }
+
+    /* ── STEP CIRCLE ──────────────────────────────────── */
+    .step-circle {
+        width: 36px; height: 36px;
+        background: linear-gradient(135deg, #1B4332, #40916C);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.9rem;
+        flex-shrink: 0;
+    }
+
+    /* ── TIMELINE ─────────────────────────────────────── */
+    .timeline-item {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    /* ── AKURASI BADGE ────────────────────────────────── */
+    .akurasi-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.76rem;
+        font-weight: 700;
+    }
+
+    .akurasi-sangat-baik { background:#D1FAE5; color:#065F46; }
+    .akurasi-baik        { background:#DBEAFE; color:#1E40AF; }
+    .akurasi-cukup       { background:#FEF3C7; color:#92400E; }
+    .akurasi-kurang      { background:#FEE2E2; color:#991B1B; }
+
+    /* ── INFO BOX ─────────────────────────────────────── */
+    .info-box {
+        border-radius: 12px;
+        padding: 16px 18px;
+        font-size: 0.88rem;
+        line-height: 1.7;
+    }
+
+    .info-box-green { background: var(--green-pale); color: var(--green-dark); }
+    .info-box-amber { background: #FEF3C7; color: #92400E; }
+    .info-box-blue  { background: #EFF6FF; color: #1E40AF; }
+    .info-box-teal  { background: #F0FDFA; color: #134E4A; }
+
+    @media (max-width: 768px) {
+        .hero-section { padding: 2rem 1rem; }
+        .hero-title { font-size: 1.5rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row gy-4">
+<div class="col-lg-12">
+
+    <!-- ── HERO ─────────────────────────────────────────── -->
+    <div class="hero-section text-center">
+        <div class="hero-content">
+            <div style="font-size:3.5rem;margin-bottom:16px;">🌿</div>
+            <h1 class="hero-title">
+                Prediksi Produksi Komoditas Perkebunan<br>di Kabupaten Bireuen
+            </h1>
+            <p class="hero-subtitle">
+                IMPLEMENTASI METODE DOUBLE EXPONENTIAL SMOOTHING (HOLT)<br>
+                UNTUK MEMPREDIKSI PRODUKSI KARET, PALA, DAN AREN<br>
+                DI KABUPATEN BIREUEN, PROVINSI ACEH
+            </p>
+            <div class="hero-chips">
+                <span class="hero-chip">
+                    <i class="ph ph-map-pin"></i>Kabupaten Bireuen, Aceh
+                </span>
+                <span class="hero-chip">
+                    <i class="ph ph-calendar"></i>Data 2020 – 2024
+                </span>
+                <span class="hero-chip">
+                    <i class="ph ph-chart-line-up"></i>Double Exponential Smoothing
+                </span>
+                <span class="hero-chip">
+                    <i class="ph ph-target"></i>Prediksi 2025
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── LATAR BELAKANG & STATISTIK ───────────────────── -->
+    <div class="row gy-4 mb-4">
+        <div class="col-lg-8">
+            <div class="card h-100">
+                <div class="card-header bg-grad-green text-white">
+                    <h4 class="mb-0">
+                        <i class="ph ph-book-open me-2"></i>Tentang Penelitian
+                    </h4>
+                </div>
+                <div class="card-body" style="padding:24px;">
+
+                    <h6 style="color:var(--green-dark);font-weight:700;margin-bottom:8px;">
+                        Latar Belakang:
+                    </h6>
+                    <p class="mb-3" style="font-size:0.9rem;color:#374151;line-height:1.7;">
+                        Sektor perkebunan merupakan salah satu pilar perekonomian Kabupaten Bireuen,
+                        dengan tiga komoditas unggulan yaitu karet (<em>Hevea brasiliensis</em>),
+                        pala (<em>Myristica fragrans</em>), dan aren (<em>Arenga pinnata</em>).
+                        Fluktuasi produksi ketiga komoditas ini dari tahun ke tahun menjadi tantangan
+                        dalam perencanaan kebijakan pembangunan sektor perkebunan daerah.
+                    </p>
+
+                    <h6 style="color:#065F46;font-weight:700;margin-bottom:8px;">
+                        Tujuan Penelitian:
+                    </h6>
+                    <ul class="mb-3" style="font-size:0.9rem;color:#374151;line-height:1.9;">
+                        <li>Menerapkan metode Double Exponential Smoothing dalam memprediksi produksi
+                            komoditas perkebunan karet, pala, dan aren di Kabupaten Bireuen</li>
+                        <li>Mengetahui hasil prediksi produksi ketiga komoditas untuk periode tahun 2025</li>
+                        <li>Mengevaluasi tingkat akurasi model DES menggunakan MAPE, MAE, dan RMSE</li>
+                        <li>Memberikan acuan berbasis data bagi pemerintah daerah dalam merumuskan
+                            kebijakan pengembangan sektor perkebunan</li>
+                    </ul>
+
+                    <h6 style="color:#1E40AF;font-weight:700;margin-bottom:8px;">
+                        Metodologi:
+                    </h6>
+                    <p class="mb-0" style="font-size:0.9rem;color:#374151;line-height:1.7;">
+                        Dataset terdiri dari <strong>270 record data</strong> produksi perkebunan
+                        dari <strong>18 kecamatan</strong> di Kabupaten Bireuen periode 2020–2024.
+                        Data dibagi menjadi training (2020–2023) dan testing (2024), dengan parameter
+                        α dan β ditentukan melalui grid search untuk meminimalkan nilai MAPE.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-body" style="padding:24px;">
+                    <h5 class="text-center mb-4"
+                        style="color:var(--green-dark);font-weight:700;">
+                        <i class="ph ph-chart-bar me-2"></i>Statistik Penelitian
+                    </h5>
+
+                    <div class="stats-box mb-3">
+                        <span class="s-val" style="color:var(--green-dark);">270</span>
+                        <span class="s-lbl">Total Record Data</span>
+                    </div>
+                    <div class="stats-box mb-3">
+                        <span class="s-val" style="color:#2563EB;">18</span>
+                        <span class="s-lbl">Kecamatan di Kab. Bireuen</span>
+                    </div>
+                    <div class="stats-box mb-3">
+                        <span class="s-val" style="color:#0D9488;">3</span>
+                        <span class="s-lbl">Komoditas Perkebunan</span>
+                    </div>
+                    <div class="stats-box mb-3">
+                        <span class="s-val" style="color:#D97706;">5</span>
+                        <span class="s-lbl">Tahun Data (2020–2024)</span>
+                    </div>
+                    <div class="stats-box">
+                        <span class="s-val" style="color:#7C3AED;">2025</span>
+                        <span class="s-lbl">Tahun Prediksi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── KOMODITAS ─────────────────────────────────────── -->
+    <div class="row gy-4 mb-4">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header bg-grad-green text-white">
+                    <h5 class="mb-0">
+                        <i class="ph ph-plant me-2"></i>
+                        Komoditas Perkebunan yang Diteliti
+                    </h5>
+                </div>
+                <div class="card-body" style="padding:24px;">
+                    <div class="row g-3">
+                        <!-- Karet -->
+                        <div class="col-lg-4">
+                            <div class="komoditas-card">
+                                <div class="kc-icon">🌳</div>
+                                <div class="kc-name">Karet</div>
+                                <div class="kc-latin">Hevea brasiliensis</div>
+                                <div style="font-size:0.78rem;opacity:0.7;margin-bottom:8px;">
+                                    Komoditas dominan perkebunan Bireuen. Sentra produksi utama
+                                    di Kec. Sp Mamplam dan Juli.
+                                </div>
+                                <div style="font-size:0.78rem;opacity:0.8;line-height:1.7;">
+                                    <div>📅 Produksi 2020: <strong>1.195 Ton</strong></div>
+                                    <div>📅 Produksi 2024: <strong>2.308 Ton</strong></div>
+                                    <div>📊 TBM, TM, TR, Produksi, Produktivitas</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pala -->
+                        <div class="col-lg-4">
+                            <div class="komoditas-card"
+                                 style="background:linear-gradient(135deg,#92400E,#B45309);">
+                                <div class="kc-icon">🌿</div>
+                                <div class="kc-name">Pala</div>
+                                <div class="kc-latin">Myristica fragrans</div>
+                                <div style="font-size:0.78rem;opacity:0.7;margin-bottom:8px;">
+                                    Komoditas rempah unggulan ekspor. Aceh sebagai sentra
+                                    produksi pala nasional.
+                                </div>
+                                <div style="font-size:0.78rem;opacity:0.8;line-height:1.7;">
+                                    <div>📅 Produksi 2020: <strong>34.23 Ton</strong></div>
+                                    <div>📅 Produksi 2024: <strong>66.13 Ton</strong></div>
+                                    <div>📊 TBM, TM, TR, Produksi, Produktivitas</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aren -->
+                        <div class="col-lg-4">
+                            <div class="komoditas-card"
+                                 style="background:linear-gradient(135deg,#065F46,#047857);">
+                                <div class="kc-icon">🍃</div>
+                                <div class="kc-name">Aren</div>
+                                <div class="kc-latin">Arenga pinnata</div>
+                                <div style="font-size:0.78rem;opacity:0.7;margin-bottom:8px;">
+                                    Komoditas palma bernilai ekonomi tinggi. Penghasil
+                                    gula aren, nira, dan sapu lidi.
+                                </div>
+                                <div style="font-size:0.78rem;opacity:0.8;line-height:1.7;">
+                                    <div>📅 Produksi 2020: <strong>0.64 Ton</strong></div>
+                                    <div>📅 Produksi 2024: <strong>0.16 Ton</strong></div>
+                                    <div>📊 TBM, TM, TR, Produksi, Produktivitas</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── METODE DES ─────────────────────────────────────── -->
+    <div class="row gy-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header bg-grad-blue text-white">
+                    <h5 class="mb-0">
+                        <i class="ph ph-chart-line me-2"></i>
+                        Double Exponential Smoothing (Holt)
+                    </h5>
+                </div>
+                <div class="card-body" style="padding:24px;">
+                    <p class="mb-3" style="font-size:0.9rem;color:#374151;line-height:1.7;">
+                        <strong>Double Exponential Smoothing</strong> (DES) atau metode Holt
+                        adalah pengembangan dari Single Exponential Smoothing yang dirancang
+                        untuk menangani data <em>time series</em> yang memiliki komponen tren,
+                        sehingga lebih sesuai untuk data produksi perkebunan yang fluktuatif.
+                    </p>
+
+                    <h6 style="color:#1E40AF;font-weight:700;margin-bottom:10px;">
+                        Persamaan DES:
+                    </h6>
+                    <div class="info-box info-box-blue mb-3"
+                         style="font-family:monospace;font-size:0.85rem;line-height:2;">
+                        <div><strong>Level:</strong> Lₜ = α·Yₜ + (1−α)·(Lₜ₋₁ + Tₜ₋₁)</div>
+                        <div><strong>Trend:</strong> Tₜ = β·(Lₜ − Lₜ₋₁) + (1−β)·Tₜ₋₁</div>
+                        <div><strong>Forecast:</strong> Ŷₜ₊ₘ = Lₜ + m·Tₜ</div>
+                    </div>
+
+                    <h6 style="color:#1E40AF;font-weight:700;margin-bottom:10px;">
+                        Parameter yang Digunakan:
+                    </h6>
+                    <ul style="font-size:0.88rem;color:#374151;line-height:1.9;">
+                        <li><strong>α (Alpha)</strong> — Parameter pemulusan level (0 &lt; α &lt; 1)</li>
+                        <li><strong>β (Beta)</strong>  — Parameter pemulusan trend (0 &lt; β &lt; 1)</li>
+                        <li><strong>Grid Search</strong> — Optimasi α & β (0.1 – 0.9)</li>
+                        <li><strong>Kriteria</strong>   — Minimasi nilai MAPE pada data testing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header bg-grad-teal text-white">
+                    <h5 class="mb-0">
+                        <i class="ph ph-target me-2"></i>Evaluasi Akurasi Model
+                    </h5>
+                </div>
+                <div class="card-body" style="padding:24px;">
+                    <p class="mb-3" style="font-size:0.9rem;color:#374151;line-height:1.7;">
+                        Evaluasi akurasi model DES dilakukan menggunakan tiga metrik
+                        standar peramalan yang mengukur tingkat kesalahan prediksi
+                        terhadap data aktual testing tahun 2024.
+                    </p>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-12">
+                            <div class="info-box info-box-teal">
+                                <strong>MAPE</strong> — Mean Absolute Percentage Error<br>
+                                <span style="font-family:monospace;font-size:0.82rem;">
+                                    MAPE = (1/n) Σ |Yₜ − Ŷₜ| / Yₜ × 100%
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-box info-box-green">
+                                <strong>MAE</strong> — Mean Absolute Error<br>
+                                <span style="font-family:monospace;font-size:0.82rem;">
+                                    MAE = (1/n) Σ |Yₜ − Ŷₜ|
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-box info-box-amber">
+                                <strong>RMSE</strong> — Root Mean Square Error<br>
+                                <span style="font-family:monospace;font-size:0.82rem;">
+                                    RMSE = √[(1/n) Σ (Yₜ − Ŷₜ)²]
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 style="color:#134E4A;font-weight:700;margin-bottom:8px;">
+                        Kategori Akurasi (MAPE):
+                    </h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="akurasi-badge akurasi-sangat-baik">
+                            &lt;10% — Sangat Baik
+                        </span>
+                        <span class="akurasi-badge akurasi-baik">
+                            10–20% — Baik
+                        </span>
+                        <span class="akurasi-badge akurasi-cukup">
+                            20–50% — Cukup
+                        </span>
+                        <span class="akurasi-badge akurasi-kurang">
+                            &gt;50% — Kurang Baik
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── SPLIT DATA & PREPROCESSING ───────────────────── -->
+    <div class="row gy-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header bg-grad-amber text-white">
+                    <h5 class="mb-0">
+                        <i class="ph ph-split-horizontal me-2"></i>
+                        Split Data & Preprocessing
+                    </h5>
+                </div>
+                <div class="card-body" style="padding:24px;">
+                    <h6 style="color:#92400E;font-weight:700;margin-bottom:12px;">
+                        Pembagian Data:
+                    </h6>
+
+                    <div class="timeline-item">
+                        <div class="step-circle">1</div>
+                        <div>
+                            <strong style="font-size:0.9rem;">Training Data</strong>
+                            <div style="font-size:0.83rem;color:var(--muted);margin-top:3px;">
+                                Tahun 2020, 2021, 2022, 2023 (4 periode)<br>
+                                Digunakan untuk membangun model DES
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="step-circle">2</div>
+                        <div>
+                            <strong style="font-size:0.9rem;">Testing Data</strong>
+                            <div style="font-size:0.83rem;color:var(--muted);margin-top:3px;">
+                                Tahun 2024 (1 periode)<br>
+                                Digunakan untuk evaluasi akurasi model
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="step-circle">3</div>
+                        <div>
+                            <strong style="font-size:0.9rem;">Prediksi</strong>
+                            <div style="font-size:0.83rem;color:var(--muted);margin-top:3px;">
+                                Tahun 2025 (target prediksi)<br>
+                                Model diretrain dengan semua data 2020–2024
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr style="border-color:#E5E7EB;margin:16px 0;">
+
+                    <h6 style="color:#92400E;font-weight:700;margin-bottom:10px;">
+                        Preprocessing:
+                    </h6>
+                    <ul style="font-size:0.88rem;color:#374151;line-height:1.9;margin:0;">
+                        <li>Filter data total Kabupaten Bireuen per komoditas</li>
+                        <li>Normalisasi format data produksi (Ton)</li>
+                        <li>Validasi missing values</li>
+                        <li>Sorting data berdasarkan tahun (ascending)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header bg-grad-slate text-white">
+                    <h5 class="mb-0">
+                        <i class="ph ph-code me-2"></i>Teknologi Implementasi
+                    </h5>
+                </div>
+                <div class="card-body" style="padding:24px;">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="info-box info-box-green">
+                                <strong style="display:block;margin-bottom:6px;">
+                                    📊 Analisis Data
+                                </strong>
+                                <ul class="list-unstyled mb-0"
+                                    style="font-size:0.82rem;line-height:1.9;">
+                                    <li>• Python 3.x</li>
+                                    <li>• Pandas</li>
+                                    <li>• NumPy</li>
+                                    <li>• Matplotlib</li>
+                                    <li>• Jupyter Notebook</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="info-box info-box-blue">
+                                <strong style="display:block;margin-bottom:6px;">
+                                    🌐 Web Application
+                                </strong>
+                                <ul class="list-unstyled mb-0"
+                                    style="font-size:0.82rem;line-height:1.9;">
+                                    <li>• Flask</li>
+                                    <li>• Bootstrap 5.3</li>
+                                    <li>• Chart.js</li>
+                                    <li>• Phosphor Icons</li>
+                                    <li>• JSON / Pickle</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-box info-box-amber">
+                                <strong style="display:block;margin-bottom:6px;">
+                                    ⚙️ Arsitektur Sistem
+                                </strong>
+                                <div style="font-size:0.85rem;line-height:1.8;">
+                                    Notebook Jupyter menghasilkan file JSON & Pickle
+                                    yang di-load oleh Flask — sehingga update data
+                                    cukup dengan menjalankan ulang notebook tanpa
+                                    mengubah kode aplikasi web.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── KESIMPULAN ─────────────────────────────────────── -->
+    <div class="row gy-4 mb-4">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header bg-grad-success text-white">
+                    <h5 class="mb-0">
+                        <i class="ph ph-trophy me-2"></i>
+                        Kesimpulan & Kontribusi Penelitian
+                    </h5>
+                </div>
+                <div class="card-body" style="padding:24px;">
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <h6 style="color:#065F46;font-weight:700;margin-bottom:10px;">
+                                Hasil Penelitian:
+                            </h6>
+                            <ul style="font-size:0.9rem;color:#374151;line-height:1.9;">
+                                <li>Metode DES Holt berhasil diterapkan pada data produksi
+                                    karet, pala, dan aren di Kabupaten Bireuen</li>
+                                <li>Parameter α dan β optimal ditentukan melalui grid search
+                                    dengan rentang 0.1–0.9</li>
+                                <li>Evaluasi akurasi menggunakan MAPE, MAE, dan RMSE
+                                    pada data testing tahun 2024</li>
+                                <li>Hasil prediksi produksi ketiga komoditas untuk
+                                    tahun 2025 berhasil dihasilkan</li>
+                            </ul>
+
+                            <h6 style="color:#1E40AF;font-weight:700;margin-bottom:10px;
+                                        margin-top:16px;">
+                                Rekomendasi:
+                            </h6>
+                            <ul style="font-size:0.9rem;color:#374151;line-height:1.9;margin:0;">
+                                <li>Perkuat program intensifikasi komoditas dengan tren menurun</li>
+                                <li>Optimalkan lahan TM untuk memaksimalkan produktivitas</li>
+                                <li>Lakukan peremajaan tanaman TR secara bertahap</li>
+                                <li>Gunakan hasil prediksi sebagai acuan target APBD
+                                    sektor perkebunan</li>
+                            </ul>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <h6 style="color:#134E4A;font-weight:700;margin-bottom:10px;">
+                                Kontribusi Penelitian:
+                            </h6>
+                            <div class="info-box info-box-teal mb-3">
+                                <strong>📚 Akademis</strong><br>
+                                Memberikan kontribusi ilmiah dalam penerapan metode DES Holt
+                                pada data produksi komoditas perkebunan, serta menjadi referensi
+                                bagi peneliti selanjutnya dengan cakupan komoditas atau wilayah
+                                yang lebih luas.
+                            </div>
+                            <div class="info-box info-box-green mb-3">
+                                <strong>🏛️ Pemerintah Daerah</strong><br>
+                                Menyediakan informasi prediktif produksi perkebunan sebagai
+                                bahan pertimbangan dalam perencanaan target produksi, alokasi
+                                anggaran, dan program pengembangan perkebunan Kabupaten Bireuen.
+                            </div>
+                            <div class="info-box info-box-amber">
+                                <strong>🌐 Teknologi</strong><br>
+                                Menghasilkan aplikasi web prediksi berbasis Flask yang dapat
+                                diperbarui secara otomatis cukup dengan menjalankan ulang
+                                notebook Jupyter tanpa perubahan kode aplikasi.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── FOOTER CARD ────────────────────────────────────── -->
+    <div class="row gy-4">
+        <div class="col-lg-12">
+            <div class="card"
+                 style="background:var(--green-pale);border:1px solid #A7F3D0;">
+                <div class="card-body text-center py-4">
+                    <h5 style="color:var(--green-dark);font-weight:700;margin-bottom:12px;">
+                        <i class="ph ph-chart-line-up me-2"></i>
+                        Prediksi Produksi Perkebunan — Kabupaten Bireuen
+                    </h5>
+                    <p style="color:var(--muted);font-size:0.9rem;
+                               max-width:650px;margin:0 auto 20px;line-height:1.7;">
+                        Penelitian ini berhasil menerapkan metode Double Exponential Smoothing
+                        untuk memprediksi produksi komoditas perkebunan karet, pala, dan aren
+                        di Kabupaten Bireuen, dengan evaluasi akurasi yang terukur sebagai
+                        dasar pengambilan kebijakan sektor perkebunan daerah.
+                    </p>
+                    <div class="d-flex justify-content-center gap-4 flex-wrap"
+                         style="color:var(--green-dark);font-size:0.85rem;font-weight:600;">
+                        <span><i class="ph ph-database me-1"></i>270 Record Data</span>
+                        <span><i class="ph ph-map-pin me-1"></i>18 Kecamatan</span>
+                        <span><i class="ph ph-plant me-1"></i>Karet · Pala · Aren</span>
+                        <span><i class="ph ph-chart-line-up me-1"></i>DES Holt</span>
+                        <span><i class="ph ph-target me-1"></i>MAPE · MAE · RMSE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+{% endblock %}

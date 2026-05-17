@@ -1,0 +1,686 @@
+{% extends "layouts/main_layout.html" %}
+
+{% block title %}Dataset Perkebunan - Prediksi Produksi Kabupaten Bireuen{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --green-dark:  #1B4332;
+        --green-mid:   #2D6A4F;
+        --green-base:  #40916C;
+        --green-light: #74C69D;
+        --green-pale:  #D8F3DC;
+        --amber:       #F4A261;
+        --muted:       #6B7280;
+    }
+
+    /* ── OVERVIEW BANNER ──────────────────────────────── */
+    .dataset-overview {
+        background: linear-gradient(135deg, #1B4332, #2D6A4F, #40916C);
+        color: white;
+        border-radius: 18px;
+        padding: 28px 32px;
+        margin-bottom: 24px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dataset-overview::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+        background-size: 36px 36px;
+        pointer-events: none;
+    }
+
+    .overview-stat { position: relative; z-index: 2; text-align: center; }
+    .overview-stat h3 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: #74C69D;
+    }
+    .overview-stat p {
+        font-size: 0.82rem;
+        opacity: 0.8;
+        margin: 0;
+    }
+
+    .overview-divider {
+        width: 1px;
+        background: rgba(255,255,255,0.15);
+        align-self: stretch;
+        margin: 4px 0;
+    }
+
+    /* ── STATS CARD ───────────────────────────────────── */
+    .stats-card {
+        border-radius: 16px;
+        padding: 22px;
+        background: white;
+        box-shadow: 0 4px 20px rgba(27,67,50,0.08);
+        border: 1px solid #E5E7EB;
+        height: 100%;
+        transition: transform 0.2s;
+    }
+
+    .stats-card:hover { transform: translateY(-3px); }
+
+    .stats-card h5 {
+        color: var(--green-dark);
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .stats-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #F3F4F6;
+        font-size: 0.88rem;
+    }
+
+    .stats-item:last-child { border-bottom: none; }
+    .stats-label { color: var(--muted); }
+    .stats-value { font-weight: 700; color: var(--green-dark); }
+
+    /* ── TABLE ────────────────────────────────────────── */
+    .table thead th {
+        background: linear-gradient(135deg, #1B4332, #2D6A4F);
+        color: white;
+        border: none;
+        font-weight: 600;
+        font-size: 0.84rem;
+        text-align: center;
+        vertical-align: middle;
+        padding: 13px 10px;
+        white-space: nowrap;
+    }
+
+    .table tbody td {
+        text-align: center;
+        vertical-align: middle;
+        font-size: 0.87rem;
+        padding: 10px;
+        border-color: #F3F4F6;
+        color: #1A1A2E;
+    }
+
+    .table tbody tr:hover { background: rgba(27,67,50,0.04); }
+
+    /* ── KOMODITAS BADGE ──────────────────────────────── */
+    .k-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .k-karet { background:rgba(27,67,50,0.1);   color:#1B4332; border:1px solid rgba(27,67,50,0.2); }
+    .k-pala  { background:rgba(244,162,97,0.15); color:#92400E; border:1px solid rgba(244,162,97,0.3); }
+    .k-aren  { background:rgba(64,145,108,0.12); color:#065F46; border:1px solid rgba(64,145,108,0.25); }
+
+    /* ── SPLIT BADGE ──────────────────────────────────── */
+    .split-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 0.74rem;
+        font-weight: 700;
+    }
+
+    .split-train { background:#DBEAFE; color:#1E40AF; }
+    .split-test  { background:#FEF3C7; color:#92400E; }
+
+    /* ── FILTER BUTTONS ───────────────────────────────── */
+    .filter-btn {
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: white;
+        border: 2px solid #E5E7EB;
+        color: var(--muted);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: var(--green-dark);
+        border-color: var(--green-dark);
+        color: white;
+    }
+
+    .filter-btn.active-pala {
+        background: #92400E;
+        border-color: #92400E;
+        color: white;
+    }
+
+    .filter-btn.active-aren {
+        background: #065F46;
+        border-color: #065F46;
+        color: white;
+    }
+
+    /* ── STATUS ALERT ─────────────────────────────────── */
+    .status-alert {
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-size: 0.88rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .status-ready   { background:#D1FAE5; color:#065F46; border:1px solid #A7F3D0; }
+    .status-warning { background:#FEF3C7; color:#92400E; border:1px solid #FDE68A; }
+
+    /* ── DATATABLES ───────────────────────────────────── */
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.4rem 0.75rem !important;
+        margin: 0 2px !important;
+        border-radius: 8px !important;
+        min-width: 36px !important;
+        text-align: center !important;
+        display: inline-block !important;
+        font-size: 0.85rem !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: var(--green-dark) !important;
+        color: white !important;
+        border: 1px solid var(--green-dark) !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.current):not(.disabled) {
+        background: rgba(27,67,50,0.08) !important;
+        border: 1px solid var(--green-dark) !important;
+        color: var(--green-dark) !important;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        border: 2px solid #E5E7EB;
+        border-radius: 10px;
+        padding: 6px 12px;
+        font-size: 0.88rem;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .dataTables_wrapper .dataTables_filter input:focus {
+        border-color: var(--green-base);
+    }
+
+    .dataTables_wrapper .dataTables_length select {
+        border: 2px solid #E5E7EB;
+        border-radius: 10px;
+        padding: 4px 8px;
+        font-size: 0.88rem;
+        outline: none;
+    }
+
+    /* ── INFO BOX ─────────────────────────────────────── */
+    .info-box {
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 0.85rem;
+        line-height: 1.7;
+    }
+
+    .info-box-green { background: var(--green-pale); color: var(--green-dark); }
+    .info-box-amber { background: #FEF3C7; color: #92400E; }
+
+    @media (max-width: 768px) {
+        .dataset-overview { padding: 20px 16px; }
+        .overview-divider { display: none; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row gy-4">
+<div class="col-lg-12">
+
+    <!-- ── PAGE TITLE ───────────────────────────────────── -->
+    <div class="card mb-4">
+        <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h4 class="mb-1" style="color:var(--green-dark);font-weight:700;">
+                    <i class="ph ph-database me-2"></i>Dataset Perkebunan Bireuen
+                </h4>
+                <p class="text-muted mb-0" style="font-size:0.9rem;">
+                    Data produksi komoditas perkebunan (Karet, Pala, Aren) Kabupaten Bireuen
+                    periode 2020–2024 dari Dinas Perkebunan Kabupaten Bireuen
+                </p>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{{ url_for('static', filename='data/perkebunan_bireuen_original.csv') }}"
+                   class="btn btn-sm btn-primary d-flex align-items-center gap-2"
+                   download>
+                    <i class="ph ph-download-simple"></i>Download CSV
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── OVERVIEW BANNER ──────────────────────────────── -->
+    <div class="dataset-overview">
+        <div class="row align-items-center g-3">
+            <div class="col-6 col-md-2">
+                <div class="overview-stat">
+                    <h3>270</h3>
+                    <p>Total Record</p>
+                </div>
+            </div>
+            <div class="d-none d-md-block col-md-auto">
+                <div class="overview-divider"></div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="overview-stat">
+                    <h3>3</h3>
+                    <p>Komoditas</p>
+                </div>
+            </div>
+            <div class="d-none d-md-block col-md-auto">
+                <div class="overview-divider"></div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="overview-stat">
+                    <h3>18</h3>
+                    <p>Kecamatan</p>
+                </div>
+            </div>
+            <div class="d-none d-md-block col-md-auto">
+                <div class="overview-divider"></div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="overview-stat">
+                    <h3>5</h3>
+                    <p>Tahun Data</p>
+                </div>
+            </div>
+            <div class="d-none d-md-block col-md-auto">
+                <div class="overview-divider"></div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="overview-stat">
+                    <h3>4</h3>
+                    <p>Data Training</p>
+                </div>
+            </div>
+            <div class="d-none d-md-block col-md-auto">
+                <div class="overview-divider"></div>
+            </div>
+            <div class="col-6 col-md-1">
+                <div class="overview-stat">
+                    <h3>1</h3>
+                    <p>Data Testing</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── STATISTIK ─────────────────────────────────────── -->
+    <div class="row g-3 mb-4">
+
+        <!-- Produksi Total per Komoditas -->
+        <div class="col-lg-4">
+            <div class="stats-card">
+                <h5>
+                    <i class="ph ph-plant" style="color:var(--green-base)"></i>
+                    Produksi Total Bireuen (Ton)
+                </h5>
+
+                <div style="margin-bottom:12px;">
+                    <div style="font-size:0.78rem;font-weight:700;color:var(--muted);
+                                letter-spacing:0.5px;margin-bottom:6px;">🌳 KARET</div>
+                    {% set karet_years = [2020,2021,2022,2023,2024] %}
+                    {% set karet_prod  = [1195.0, 1358.0, 2433.94, 2457.35, 2308.26] %}
+                    {% for i in range(karet_years|length) %}
+                    <div class="stats-item">
+                        <span class="stats-label">{{ karet_years[i] }}
+                            <span class="split-badge {{ 'split-train' if karet_years[i] < 2024 else 'split-test' }}">
+                                {{ 'Train' if karet_years[i] < 2024 else 'Test' }}
+                            </span>
+                        </span>
+                        <span class="stats-value">{{ karet_prod[i] }} Ton</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <div style="font-size:0.78rem;font-weight:700;color:var(--muted);
+                                letter-spacing:0.5px;margin-bottom:6px;">🌿 PALA</div>
+                    {% set pala_prod = [34.23, 38.74, 76.45, 72.18, 66.13] %}
+                    {% for i in range(karet_years|length) %}
+                    <div class="stats-item">
+                        <span class="stats-label">{{ karet_years[i] }}
+                            <span class="split-badge {{ 'split-train' if karet_years[i] < 2024 else 'split-test' }}">
+                                {{ 'Train' if karet_years[i] < 2024 else 'Test' }}
+                            </span>
+                        </span>
+                        <span class="stats-value">{{ pala_prod[i] }} Ton</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div>
+                    <div style="font-size:0.78rem;font-weight:700;color:var(--muted);
+                                letter-spacing:0.5px;margin-bottom:6px;">🍃 AREN</div>
+                    {% set aren_prod = [0.64, 0.56, 0.60, 0.65, 0.16] %}
+                    {% for i in range(karet_years|length) %}
+                    <div class="stats-item">
+                        <span class="stats-label">{{ karet_years[i] }}
+                            <span class="split-badge {{ 'split-train' if karet_years[i] < 2024 else 'split-test' }}">
+                                {{ 'Train' if karet_years[i] < 2024 else 'Test' }}
+                            </span>
+                        </span>
+                        <span class="stats-value">{{ aren_prod[i] }} Ton</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Variabel & Kecamatan -->
+        <div class="col-lg-4">
+            <div class="stats-card">
+                <h5>
+                    <i class="ph ph-list-dashes" style="color:var(--green-base)"></i>
+                    Variabel Dataset
+                </h5>
+                <div class="stats-item">
+                    <span class="stats-label">Komoditas</span>
+                    <span class="stats-value">Karet, Pala, Aren</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">Tahun</span>
+                    <span class="stats-value">2020 – 2024</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">TBM (Ha)</span>
+                    <span class="stats-value">Tanaman Belum Menghasilkan</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">TM (Ha)</span>
+                    <span class="stats-value">Tanaman Menghasilkan</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">TR (Ha)</span>
+                    <span class="stats-value">Tanaman Rusak/Tua</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">Total Luas (Ha)</span>
+                    <span class="stats-value">Total Luas Perkebunan</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">Produksi (Ton)</span>
+                    <span class="stats-value">Jumlah Produksi</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">Produktivitas</span>
+                    <span class="stats-value">Kg/Ha</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">Total Kolom</span>
+                    <span class="stats-value">9 kolom</span>
+                </div>
+
+                <div class="info-box info-box-green mt-3">
+                    <strong>Data yang digunakan untuk DES:</strong><br>
+                    Kolom <strong>Produksi (Ton)</strong> baris total
+                    <strong>Kabupaten Bireuen</strong> per tahun per komoditas
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Split & Sumber -->
+        <div class="col-lg-4">
+            <div class="stats-card">
+                <h5>
+                    <i class="ph ph-info" style="color:var(--green-base)"></i>
+                    Informasi Dataset
+                </h5>
+
+                <div class="stats-item">
+                    <span class="stats-label">Sumber Data</span>
+                    <span class="stats-value"
+                          style="font-size:0.8rem;text-align:right;max-width:55%;">
+                        Dinas Perkebunan Kab. Bireuen
+                    </span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">Periode</span>
+                    <span class="stats-value">2020 – 2024</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">Jumlah Kecamatan</span>
+                    <span class="stats-value">18 Kecamatan</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">Format File</span>
+                    <span class="stats-value">CSV (perkebunan_bireuen.csv)</span>
+                </div>
+
+                <div style="margin-top:16px;">
+                    <div style="font-size:0.8rem;font-weight:700;color:var(--muted);
+                                margin-bottom:10px;letter-spacing:0.5px;">
+                        SPLIT DATA
+                    </div>
+
+                    <div style="background:#DBEAFE;border-radius:10px;padding:12px 14px;
+                                margin-bottom:8px;">
+                        <div style="font-weight:700;color:#1E40AF;font-size:0.88rem;">
+                            📘 Training (80%)
+                        </div>
+                        <div style="font-size:0.82rem;color:#1E40AF;margin-top:3px;">
+                            Tahun 2020, 2021, 2022, 2023<br>
+                            4 periode × 3 komoditas = 12 data points
+                        </div>
+                    </div>
+
+                    <div style="background:#FEF3C7;border-radius:10px;padding:12px 14px;
+                                margin-bottom:8px;">
+                        <div style="font-weight:700;color:#92400E;font-size:0.88rem;">
+                            📙 Testing (20%)
+                        </div>
+                        <div style="font-size:0.82rem;color:#92400E;margin-top:3px;">
+                            Tahun 2024<br>
+                            1 periode × 3 komoditas = 3 data points
+                        </div>
+                    </div>
+
+                    <div style="background:#F3E8FF;border-radius:10px;padding:12px 14px;">
+                        <div style="font-weight:700;color:#6B21A8;font-size:0.88rem;">
+                            🔮 Prediksi
+                        </div>
+                        <div style="font-size:0.82rem;color:#6B21A8;margin-top:3px;">
+                            Tahun 2025<br>
+                            Model diretrain dengan data 2020–2024
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── TABEL DATASET LENGKAP ─────────────────────────── -->
+    <div class="card">
+        <div class="card-body" style="padding:24px;">
+            <div class="d-flex justify-content-between align-items-center mb-4
+                        flex-wrap gap-3">
+                <h5 style="color:var(--green-dark);font-weight:700;margin:0;">
+                    <i class="ph ph-table me-2"></i>Data Lengkap Per Kecamatan
+                </h5>
+
+                <!-- Filter komoditas -->
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="filter-btn active"
+                            id="filterAll"
+                            onclick="filterTable('all')">
+                        Semua
+                    </button>
+                    <button class="filter-btn"
+                            id="filterKaret"
+                            onclick="filterTable('Karet')">
+                        🌳 Karet
+                    </button>
+                    <button class="filter-btn"
+                            id="filterPala"
+                            onclick="filterTable('Pala')">
+                        🌿 Pala
+                    </button>
+                    <button class="filter-btn"
+                            id="filterAren"
+                            onclick="filterTable('Aren')">
+                        🍃 Aren
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="datasetTable"
+                       class="table table-hover"
+                       style="width:100%;">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Komoditas</th>
+                            <th>Tahun</th>
+                            <th>Split</th>
+                            <th>Kecamatan</th>
+                            <th>TBM (Ha)</th>
+                            <th>TM (Ha)</th>
+                            <th>TR (Ha)</th>
+                            <th>Total (Ha)</th>
+                            <th>Produksi (Ton)</th>
+                            <th>Produktivitas (Kg/Ha)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if datasets %}
+                            {% for row in datasets %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>
+                                    <span class="k-badge
+                                        {% if row.Komoditas == 'Karet' %}k-karet
+                                        {% elif row.Komoditas == 'Pala' %}k-pala
+                                        {% else %}k-aren{% endif %}">
+                                        {% if row.Komoditas == 'Karet' %}🌳
+                                        {% elif row.Komoditas == 'Pala' %}🌿
+                                        {% else %}🍃{% endif %}
+                                        {{ row.Komoditas }}
+                                    </span>
+                                </td>
+                                <td><strong>{{ row.Tahun }}</strong></td>
+                                <td>
+                                    <span class="split-badge
+                                        {{ 'split-train' if row.Tahun < 2024 else 'split-test' }}">
+                                        {{ 'Train' if row.Tahun < 2024 else 'Test' }}
+                                    </span>
+                                </td>
+                                <td style="text-align:left;font-weight:500;">
+                                    {{ row.Kecamatan }}
+                                </td>
+                                <td>{{ row.TBM_Ha }}</td>
+                                <td>{{ row.TM_Ha }}</td>
+                                <td>{{ row.TR_Ha }}</td>
+                                <td>
+                                    {% if row.Total_Luas_Ha %}
+                                        {{ row.Total_Luas_Ha }}
+                                    {% else %}
+                                        <span style="color:var(--muted);">—</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <strong style="color:var(--green-dark);">
+                                        {{ row.Produksi_Ton }}
+                                    </strong>
+                                </td>
+                                <td>{{ row.Produktivitas_KgHa }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="11" class="text-center py-4"
+                                    style="color:var(--muted);">
+                                    <i class="ph ph-database me-2"></i>
+                                    Data belum tersedia. Jalankan notebook terlebih dahulu.
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Init DataTable
+    var table = $('#datasetTable').DataTable({
+        pageLength: 25,
+        order: [[2, 'asc'], [1, 'asc']],
+        language: {
+            search         : 'Cari:',
+            lengthMenu     : 'Tampilkan _MENU_ data',
+            info           : 'Menampilkan _START_ – _END_ dari _TOTAL_ data',
+            infoEmpty      : 'Menampilkan 0 – 0 dari 0 data',
+            infoFiltered   : '(difilter dari _MAX_ data)',
+            zeroRecords    : 'Tidak ada data yang cocok',
+            paginate: {
+                first    : '«',
+                last     : '»',
+                next     : '›',
+                previous : '‹'
+            }
+        },
+        columnDefs: [
+            { targets: [3], orderable: false }  // kolom Split tidak disort
+        ]
+    });
+
+    // Filter komoditas
+    window.filterTable = function(komoditas) {
+        // Reset semua button
+        ['filterAll','filterKaret','filterPala','filterAren'].forEach(function(id) {
+            document.getElementById(id).classList.remove('active');
+        });
+
+        if (komoditas === 'all') {
+            document.getElementById('filterAll').classList.add('active');
+            table.column(1).search('').draw();
+        } else {
+            var btnId = 'filter' + komoditas;
+            document.getElementById(btnId).classList.add('active');
+            table.column(1).search(komoditas).draw();
+        }
+    };
+
+    // Auto-hide alerts
+    setTimeout(function() {
+        $('.alert').fadeOut('slow');
+    }, 5000);
+});
+</script>
+{% endblock %}

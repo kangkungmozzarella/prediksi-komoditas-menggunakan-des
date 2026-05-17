@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Prediksi Produksi Perkebunan - Kabupaten Bireuen{% endblock %}</title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo/favicon.png') }}">
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <!-- CSS lainnya -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/file-upload.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/plyr.css') }}">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/full-calendar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/jquery-ui.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/editor-quill.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/apexcharts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/calendar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/jquery-jvectormap-2.0.5.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        :root {
+            --green-dark: #1B4332;
+            --green-mid: #2D6A4F;
+            --green-base: #40916C;
+            --green-light: #74C69D;
+            --green-pale: #D8F3DC;
+            --amber: #F4A261;
+            --amber-dark: #E76F51;
+            --ink: #1A1A2E;
+            --muted: #6B7280;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* ── SIDEBAR ─────────────────────────────────────── */
+        .sidebar {
+            background: linear-gradient(180deg, #ffffff 0%, #F0FDF4 100%);
+            border-right: 1px solid #BBF7D0;
+            box-shadow: 2px 0 16px rgba(27, 67, 50, 0.08);
+        }
+
+        .sidebar__logo {
+            border-bottom: 1px solid #D1FAE5;
+        }
+
+        .sidebar__logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--green-dark), var(--green-base));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.3px;
+        }
+
+        /* Sidebar menu label */
+        .sidebar-menu-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: 14px 12px 6px;
+            margin-top: 8px;
+        }
+
+        .sidebar-menu__link {
+            color: #4B5563;
+            border-radius: 12px;
+            margin: 2px 0;
+            padding: 10px 14px;
+            transition: all 0.25s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .sidebar-menu__link:hover {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+            color: white;
+            transform: translateX(4px);
+            box-shadow: 0 4px 14px rgba(27, 67, 50, 0.25);
+        }
+
+        .sidebar-menu__link.active {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+            color: white;
+            box-shadow: 0 4px 16px rgba(27, 67, 50, 0.3);
+        }
+
+        .sidebar-menu__link .icon {
+            width: 22px;
+            text-align: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-menu__link .text {
+            flex: 1;
+        }
+
+        /* Komoditas mini badges di sidebar */
+        .sidebar-komoditas {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            padding: 10px 14px 14px;
+        }
+
+        .sidebar-k-chip {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .chip-karet {
+            background: rgba(27, 67, 50, 0.1);
+            color: var(--green-dark);
+        }
+
+        .chip-pala {
+            background: rgba(244, 162, 97, 0.2);
+            color: #92400E;
+        }
+
+        .chip-aren {
+            background: rgba(64, 145, 108, 0.12);
+            color: #065F46;
+        }
+
+        /* ── TOP NAVBAR ──────────────────────────────────── */
+        .top-navbar {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #D1FAE5;
+            box-shadow: 0 2px 12px rgba(27, 67, 50, 0.07);
+        }
+
+        /* Method badges di navbar */
+        .method-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-des {
+            background: rgba(27, 67, 50, 0.1);
+            color: var(--green-dark);
+            border: 1px solid rgba(27, 67, 50, 0.2);
+        }
+
+        .badge-holt {
+            background: rgba(244, 162, 97, 0.15);
+            color: #92400E;
+            border: 1px solid rgba(244, 162, 97, 0.3);
+        }
+
+        /* ── DASHBOARD BODY ──────────────────────────────── */
+        .dashboard-body {
+            background: linear-gradient(135deg, #F0FDF4 0%, #ECFDF5 100%);
+            min-height: calc(100vh - 140px);
+        }
+
+        /* ── CARDS ───────────────────────────────────────── */
+        .card {
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(27, 67, 50, 0.08);
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(27, 67, 50, 0.13);
+        }
+
+        /* ── WIDGET CARDS ────────────────────────────────── */
+        .widget-card {
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .widget-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 90px;
+            height: 90px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(20px, -20px);
+        }
+
+        .widget-icon {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        /* ── AKURASI BADGES ──────────────────────────────── */
+        .akurasi-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .akurasi-sangat-baik {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .akurasi-baik {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .akurasi-cukup {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .akurasi-kurang {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        /* ── PARAM CHIP ──────────────────────────────────── */
+        .param-chip {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(27, 67, 50, 0.08);
+            border: 1px solid rgba(27, 67, 50, 0.15);
+            color: var(--green-dark);
+            padding: 3px 9px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        /* ── TABLE ───────────────────────────────────────── */
+        .table {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table thead th {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+            color: white;
+            border: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 14px 12px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .table tbody td {
+            text-align: center;
+            vertical-align: middle;
+            font-size: 0.88rem;
+            padding: 12px;
+            border-color: #F3F4F6;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(27, 67, 50, 0.04);
+        }
+
+        /* ── BUTTONS ─────────────────────────────────────── */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(27, 67, 50, 0.35);
+            background: linear-gradient(135deg, var(--green-mid), var(--green-base));
+        }
+
+        /* ── DROPDOWN ────────────────────────────────────── */
+        .dropdown-menu {
+            border-radius: 14px;
+            border: 1px solid #D1FAE5;
+            box-shadow: 0 10px 30px rgba(27, 67, 50, 0.12);
+        }
+
+        /* ── STATUS ALERTS ───────────────────────────────── */
+        .status-alert {
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-ready {
+            background: #D1FAE5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+
+        .status-warning {
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid #FDE68A;
+        }
+
+        .status-error {
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+
+        /* ── KOMODITAS BADGES ────────────────────────────── */
+        .k-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .k-karet {
+            background: rgba(27, 67, 50, 0.1);
+            color: #1B4332;
+            border: 1px solid rgba(27, 67, 50, 0.2);
+        }
+
+        .k-pala {
+            background: rgba(244, 162, 97, 0.15);
+            color: #92400E;
+            border: 1px solid rgba(244, 162, 97, 0.3);
+        }
+
+        .k-aren {
+            background: rgba(64, 145, 108, 0.12);
+            color: #065F46;
+            border: 1px solid rgba(64, 145, 108, 0.25);
+        }
+
+        /* ── FOOTER ──────────────────────────────────────── */
+        .dashboard-footer {
+            border-top: 1px solid #D1FAE5;
+            background: white;
+        }
+
+        /* ── ANIMASI ─────────────────────────────────────── */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-spinner {
+            border: 3px solid #D1FAE5;
+            border-top: 3px solid var(--green-base);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        /* ── RESPONSIVE ──────────────────────────────────── */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .method-badge {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div class="side-overlay"></div>
+
+    <!-- ── SIDEBAR ──────────────────────────────────────── -->
+    <aside class="sidebar">
+        <button type="button"
+            class="sidebar-close-btn text-gray-500 hover-text-white hover-bg-main-600 text-md w-24 h-24 border border-gray-100 hover-border-main-600 d-xl-none d-flex flex-center rounded-circle position-absolute">
+            <i class="ph ph-x"></i>
+        </button>
+
+        <!-- Logo -->
+        <a href="{{ url_for('dashboard') }}"
+            class="sidebar__logo text-center p-20 position-sticky inset-block-start-0 bg-white w-100 z-1 pb-10 d-block text-decoration-none">
+            <h1 class="text-xl fw-bold mb-0">
+                <i class="ph ph-chart-line-up me-2"></i>Perkebunan Bireuen
+            </h1>
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;font-weight:500;">
+                Double Exponential Smoothing
+            </div>
+        </a>
+
+        <!-- Komoditas chips -->
+        <div class="sidebar-komoditas">
+            <span class="sidebar-k-chip chip-karet">🌳 Karet</span>
+            <span class="sidebar-k-chip chip-pala">🌿 Pala</span>
+            <span class="sidebar-k-chip chip-aren">🍃 Aren</span>
+        </div>
+
+        <!-- Menu -->
+        <div class="sidebar-menu-wrapper overflow-y-auto scroll-sm">
+            <div class="p-20 pt-0">
+
+                <div class="sidebar-menu-label">Menu Utama</div>
+                <ul class="sidebar-menu" style="list-style:none;padding:0;margin:0;">
+                    <li class="sidebar-menu__item">
+                        <a href="{{ url_for('dashboard') }}"
+                            class="sidebar-menu__link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                            <span class="icon"><i class="ph ph-squares-four"></i></span>
+                            <span class="text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-menu__item">
+                        <a href="{{ url_for('dataset') }}" class="sidebar-menu__link
+              {% if request.endpoint == 'dataset' %}active{% endif %}">
+                            <span class="icon"><i class="ph ph-table"></i></span>
+                            <span class="text">Dataset</span>
+                        </a>
+                    </li>
+
+                    <li class="sidebar-menu__item">
+                        <a href="{{ url_for('hasil_analisis') }}" class="sidebar-menu__link
+              {% if request.endpoint == 'hasil_analisis' %}active{% endif %}">
+                            <span class="icon"><i class="ph ph-chart-line-up"></i></span>
+                            <span class="text">Hasil Analisis</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-menu__item">
+                        <a href="{{ url_for('tentang') }}"
+                            class="sidebar-menu__link {% if request.endpoint == 'tentang' %}active{% endif %}">
+                            <span class="icon"><i class="ph ph-book-open"></i></span>
+                            <span class="text">Tentang</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-menu-label">Akun</div>
+                <ul class="sidebar-menu" style="list-style:none;padding:0;margin:0;">
+                    <li class="sidebar-menu__item">
+                        <a href="{{ url_for('users') }}"
+                            class="sidebar-menu__link {% if request.endpoint == 'users' %}active{% endif %}">
+                            <span class="icon"><i class="ph ph-users"></i></span>
+                            <span class="text">Manajemen User</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-menu__item">
+                        <a href="{{ url_for('logout') }}" class="sidebar-menu__link" style="color:#DC2626;"
+                            onmouseover="this.style.background='linear-gradient(135deg,#991B1B,#DC2626)';this.style.color='white';"
+                            onmouseout="this.style.background='transparent';this.style.color='#DC2626';">
+                            <span class="icon"><i class="ph ph-sign-out"></i></span>
+                            <span class="text">Logout</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Info box -->
+                <div style="margin-top:24px;background:var(--green-pale);
+                            border-radius:12px;padding:14px;
+                            border:1px solid #A7F3D0;">
+                    <div style="font-size:0.75rem;font-weight:700;
+                                color:var(--green-dark);margin-bottom:8px;">
+                        <i class="ph ph-info me-1"></i>Info Penelitian
+                    </div>
+                    <div style="font-size:0.72rem;color:var(--muted);line-height:1.7;">
+                        <div>📅 Data: 2020 – 2024</div>
+                        <div>🎯 Prediksi: 2025</div>
+                        <div>📍 18 Kecamatan</div>
+                        <div>🔢 270 Record</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </aside>
+
+    <!-- ── MAIN WRAPPER ─────────────────────────────────── -->
+    <div class="dashboard-main-wrapper">
+
+        <!-- ── TOP NAVBAR ─────────────────────────────── -->
+        <div class="top-navbar flex-between gap-16">
+            <div class="flex-align gap-16">
+                <button type="button" class="toggle-btn d-xl-none d-flex text-26 text-gray-500">
+                    <i class="ph ph-list"></i>
+                </button>
+                <div class="flex-align gap-8">
+                    <span class="method-badge badge-des">
+                        <i class="ph ph-chart-line-up"></i>DES Holt
+                    </span>
+                    <span class="method-badge badge-holt">
+                        <i class="ph ph-trend-up"></i>Forecasting
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex-align gap-16">
+                <!-- Notifikasi status file -->
+                <div class="dropdown">
+                    <button class="dropdown-btn text-gray-500 w-40 h-40 bg-main-50
+                                   hover-bg-main-100 transition-2 rounded-circle
+                                   text-xl flex-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="ph ph-bell"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu--md border-0 bg-transparent p-0">
+                        <div class="card border border-gray-100 rounded-12 box-shadow-custom">
+                            <div class="card-body p-16">
+                                <h6 class="mb-2" style="color:var(--green-dark);font-weight:700;">
+                                    Status Sistem
+                                </h6>
+                                <div style="font-size:0.82rem;color:var(--muted);line-height:1.8;">
+                                    <div>📊 Metode: Double Exponential Smoothing</div>
+                                    <div>🌳 Karet · 🌿 Pala · 🍃 Aren</div>
+                                    <div>📅 Prediksi Tahun 2025</div>
+                                </div>
+                                <div class="mt-3 pt-2" style="border-top:1px solid #F3F4F6;">
+                                    <div class="d-flex gap-1 flex-wrap">
+                                        <span class="akurasi-badge akurasi-sangat-baik">
+                                            MAPE &lt;10% = Sangat Baik
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User dropdown -->
+                <div class="dropdown">
+                    <button class="users arrow-down-icon border border-gray-200
+                                   rounded-pill p-4 d-inline-block pe-40 position-relative" type="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="position-relative">
+                            <img src="{{ url_for('static', filename='images/thumbs/user-img.png') }}" alt="User"
+                                class="h-32 w-32 rounded-circle">
+                            <span class="activation-badge w-8 h-8 position-absolute
+                                         inset-block-end-0 inset-inline-end-0"></span>
+                        </span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu--lg border-0 bg-transparent p-0">
+                        <div class="card border border-gray-100 rounded-12 box-shadow-custom">
+                            <div class="card-body">
+                                <div class="flex-align gap-8 mb-16 pb-16" style="border-bottom:1px solid #F3F4F6;">
+                                    <img src="{{ url_for('static', filename='images/thumbs/user-img.png') }}" alt=""
+                                        class="w-48 h-48 rounded-circle">
+                                    <div>
+                                        <h5 class="mb-0" style="color:var(--green-dark);font-weight:700;">
+                                            {{ session.get('username', 'User') }}
+                                        </h5>
+                                        <p style="font-size:0.78rem;color:var(--muted);margin:0;">
+                                            Administrator
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div style="font-size:0.8rem;color:var(--muted);
+                                            background:var(--green-pale);border-radius:10px;
+                                            padding:10px 12px;margin-bottom:12px;line-height:1.7;">
+                                    <div>🔬 Penelitian DES Perkebunan</div>
+                                    <div>📍 Kabupaten Bireuen, Aceh</div>
+                                </div>
+
+                                <a href="{{ url_for('logout') }}" style="display:flex;align-items:center;gap:8px;padding:10px 12px;
+                                          border-radius:10px;color:#DC2626;font-weight:600;
+                                          font-size:0.88rem;text-decoration:none;
+                                          transition:background 0.2s;" onmouseover="this.style.background='#FEE2E2'"
+                                    onmouseout="this.style.background='transparent'">
+                                    <i class="ph ph-sign-out" style="font-size:1.1rem;"></i>
+                                    Log Out
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── CONTENT AREA ────────────────────────────── -->
+        <div class="dashboard-body">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div style="padding:16px 20px 0;">
+                {% for category, message in messages %}
+                <div class="status-alert status-{{ 'ready' if category == 'success' else 'warning' if category == 'warning' else 'error' if category == 'danger' else 'ready' }} mb-2"
+                    id="flashMsg{{ loop.index }}">
+                    <i
+                        class="ph ph-{% if category == 'success' %}check-circle{% elif category == 'warning' %}warning{% elif category == 'danger' %}warning-circle{% else %}info{% endif %}"></i>
+                    {{ message }}
+                    <button onclick="document.getElementById('flashMsg{{ loop.index }}').remove()" style="margin-left:auto;background:none;border:none;
+                                       cursor:pointer;font-size:1rem;opacity:0.6;">✕</button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+
+        <!-- ── FOOTER ──────────────────────────────────── -->
+        <div class="dashboard-footer">
+            <div class="flex-between flex-wrap gap-16 p-20">
+                <p style="font-size:0.8rem;color:var(--muted);margin:0;">
+                    © {{ current_year }} Prediksi Produksi Perkebunan Kabupaten Bireuen
+                </p>
+                <div class="flex-align gap-12" style="font-size:0.78rem;color:var(--muted);">
+                    <span>Double Exponential Smoothing</span>
+                    <span>•</span>
+                    <span>Holt's Linear Method</span>
+                    <span>•</span>
+                    <span>MAPE · MAE · RMSE</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── SCRIPTS ──────────────────────────────────────── -->
+    <script src="{{ url_for('static', filename='js/jquery-3.7.1.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/boostrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/phosphor-icon.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/file-upload.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/plyr.js') }}"></script>
+    <script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+    <script src="{{ url_for('static', filename='js/full-calendar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jquery-ui.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/editor-quill.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/apexcharts.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/calendar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jquery-jvectormap-2.0.5.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jquery-jvectormap-world-mill-en.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Fade-in content
+            const body = document.querySelector('.dashboard-body');
+            if (body) body.classList.add('fade-in');
+
+            // Auto-hide flash messages
+            document.querySelectorAll('[id^="flashMsg"]').forEach(function (el) {
+                setTimeout(function () {
+                    el.style.transition = 'opacity 0.5s';
+                    el.style.opacity = '0';
+                    setTimeout(function () { el.remove(); }, 500);
+                }, 5000);
+            });
+
+            // Sidebar link icon spin on click
+            document.querySelectorAll('.sidebar-menu__link').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    const icon = this.querySelector('.icon i');
+                    if (icon && !this.classList.contains('active')) {
+                        icon.style.animation = 'spin 0.4s ease';
+                        setTimeout(function () { icon.style.animation = ''; }, 400);
+                    }
+                });
+            });
+        });
+
+        // Helper — akurasi kategori warna
+        function getAkurasiClass(mape) {
+            if (mape < 10) return 'akurasi-sangat-baik';
+            if (mape < 20) return 'akurasi-baik';
+            if (mape < 50) return 'akurasi-cukup';
+            return 'akurasi-kurang';
+        }
+
+        // Helper — komoditas badge class
+        function getKomoditasClass(komoditas) {
+            if (komoditas === 'Karet') return 'k-karet';
+            if (komoditas === 'Pala') return 'k-pala';
+            return 'k-aren';
+        }
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

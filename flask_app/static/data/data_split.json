@@ -1,0 +1,146 @@
+{
+  "Karet": {
+    "train": [
+      {
+        "Tahun": 2020,
+        "Produksi_Ton": 1195.0
+      },
+      {
+        "Tahun": 2021,
+        "Produksi_Ton": 1358.0
+      },
+      {
+        "Tahun": 2022,
+        "Produksi_Ton": 2433.94
+      },
+      {
+        "Tahun": 2023,
+        "Produksi_Ton": 2457.35
+      }
+    ],
+    "test": [
+      {
+        "Tahun": 2024,
+        "Produksi_Ton": 2308.26
+      }
+    ],
+    "all": [
+      {
+        "Tahun": 2020,
+        "Produksi_Ton": 1195.0
+      },
+      {
+        "Tahun": 2021,
+        "Produksi_Ton": 1358.0
+      },
+      {
+        "Tahun": 2022,
+        "Produksi_Ton": 2433.94
+      },
+      {
+        "Tahun": 2023,
+        "Produksi_Ton": 2457.35
+      },
+      {
+        "Tahun": 2024,
+        "Produksi_Ton": 2308.26
+      }
+    ]
+  },
+  "Pala": {
+    "train": [
+      {
+        "Tahun": 2020,
+        "Produksi_Ton": 34.23
+      },
+      {
+        "Tahun": 2021,
+        "Produksi_Ton": 38.74
+      },
+      {
+        "Tahun": 2022,
+        "Produksi_Ton": 76.45
+      },
+      {
+        "Tahun": 2023,
+        "Produksi_Ton": 72.18
+      }
+    ],
+    "test": [
+      {
+        "Tahun": 2024,
+        "Produksi_Ton": 66.13
+      }
+    ],
+    "all": [
+      {
+        "Tahun": 2020,
+        "Produksi_Ton": 34.23
+      },
+      {
+        "Tahun": 2021,
+        "Produksi_Ton": 38.74
+      },
+      {
+        "Tahun": 2022,
+        "Produksi_Ton": 76.45
+      },
+      {
+        "Tahun": 2023,
+        "Produksi_Ton": 72.18
+      },
+      {
+        "Tahun": 2024,
+        "Produksi_Ton": 66.13
+      }
+    ]
+  },
+  "Aren": {
+    "train": [
+      {
+        "Tahun": 2020,
+        "Produksi_Ton": 0.64
+      },
+      {
+        "Tahun": 2021,
+        "Produksi_Ton": 0.56
+      },
+      {
+        "Tahun": 2022,
+        "Produksi_Ton": 0.6
+      },
+      {
+        "Tahun": 2023,
+        "Produksi_Ton": 0.65
+      }
+    ],
+    "test": [
+      {
+        "Tahun": 2024,
+        "Produksi_Ton": 0.16
+      }
+    ],
+    "all": [
+      {
+        "Tahun": 2020,
+        "Produksi_Ton": 0.64
+      },
+      {
+        "Tahun": 2021,
+        "Produksi_Ton": 0.56
+      },
+      {
+        "Tahun": 2022,
+        "Produksi_Ton": 0.6
+      },
+      {
+        "Tahun": 2023,
+        "Produksi_Ton": 0.65
+      },
+      {
+        "Tahun": 2024,
+        "Produksi_Ton": 0.16
+      }
+    ]
+  }
+}

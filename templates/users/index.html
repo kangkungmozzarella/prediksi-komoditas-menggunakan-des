@@ -1,0 +1,652 @@
+{% extends "layouts/main_layout.html" %}
+
+{% block title %}Manajemen User - Prediksi Produksi Perkebunan Kabupaten Bireuen{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --green-dark:  #1B4332;
+        --green-mid:   #2D6A4F;
+        --green-base:  #40916C;
+        --green-light: #74C69D;
+        --green-pale:  #D8F3DC;
+        --muted:       #6B7280;
+    }
+
+    /* ── PAGE HEADER ──────────────────────────────────── */
+    .page-header {
+        background: linear-gradient(135deg, #1B4332, #2D6A4F, #40916C);
+        color: white;
+        border-radius: 18px;
+        padding: 24px 28px;
+        margin-bottom: 24px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .page-header::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+        background-size: 36px 36px;
+        pointer-events: none;
+    }
+
+    .page-header-content { position: relative; z-index: 2; }
+
+    /* ── CARD ─────────────────────────────────────────── */
+    .card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(27,67,50,0.08);
+    }
+
+    /* ── BUTTON TAMBAH ────────────────────────────────── */
+    .btn-add-user {
+        background: white;
+        color: var(--green-dark);
+        border: 2px solid rgba(255,255,255,0.4);
+        font-weight: 700;
+        font-size: 0.88rem;
+        padding: 9px 20px;
+        border-radius: 12px;
+        transition: all 0.25s;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .btn-add-user:hover {
+        background: rgba(255,255,255,0.9);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        color: var(--green-dark);
+    }
+
+    /* ── TABLE ────────────────────────────────────────── */
+    .table thead th {
+        background: linear-gradient(135deg, #1B4332, #2D6A4F);
+        color: white;
+        border: none;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-align: center;
+        vertical-align: middle;
+        padding: 14px 12px;
+    }
+
+    .table tbody td {
+        text-align: center;
+        vertical-align: middle;
+        font-size: 0.88rem;
+        padding: 12px;
+        border-color: #F3F4F6;
+        color: #1A1A2E;
+    }
+
+    .table tbody tr:hover { background: rgba(27,67,50,0.04); }
+
+    /* ── AVATAR ───────────────────────────────────────── */
+    .user-avatar {
+        width: 42px; height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #1B4332, #40916C);
+        color: white;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1rem;
+        box-shadow: 0 4px 10px rgba(27,67,50,0.25);
+    }
+
+    /* ── ACTION BUTTONS ───────────────────────────────── */
+    .btn-edit {
+        background: #FEF3C7;
+        color: #92400E;
+        border: 1px solid #FDE68A;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .btn-edit:hover {
+        background: #F59E0B;
+        color: white;
+        border-color: #F59E0B;
+        transform: translateY(-1px);
+    }
+
+    .btn-delete {
+        background: #FEE2E2;
+        color: #991B1B;
+        border: 1px solid #FECACA;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .btn-delete:hover {
+        background: #DC2626;
+        color: white;
+        border-color: #DC2626;
+        transform: translateY(-1px);
+    }
+
+    /* ── MODAL ────────────────────────────────────────── */
+    .modal-header {
+        background: linear-gradient(135deg, #1B4332, #2D6A4F);
+        color: white;
+        border-radius: 14px 14px 0 0;
+        border: none;
+        padding: 18px 24px;
+    }
+
+    .modal-header .btn-close {
+        filter: brightness(0) invert(1);
+        opacity: 0.8;
+    }
+
+    .modal-content {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(27,67,50,0.2);
+    }
+
+    .modal-footer {
+        border-top: 1px solid #F3F4F6;
+        padding: 16px 24px;
+    }
+
+    /* ── FORM INPUT ───────────────────────────────────── */
+    .form-label-custom {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--green-dark);
+        margin-bottom: 7px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .form-control-custom {
+        border: 2px solid #E5E7EB;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 0.9rem;
+        font-family: 'DM Sans', sans-serif;
+        outline: none;
+        transition: all 0.25s;
+        width: 100%;
+        color: #1A1A2E;
+        background: #FAFAFA;
+    }
+
+    .form-control-custom:focus {
+        border-color: var(--green-base);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(64,145,108,0.1);
+    }
+
+    /* ── STATS FOOTER ─────────────────────────────────── */
+    .stats-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+    }
+
+    .chip-green {
+        background: rgba(27,67,50,0.1);
+        color: var(--green-dark);
+        border: 1px solid rgba(27,67,50,0.2);
+    }
+
+    .chip-teal {
+        background: rgba(13,148,136,0.1);
+        color: #134E4A;
+        border: 1px solid rgba(13,148,136,0.25);
+    }
+
+    /* ── EMPTY STATE ──────────────────────────────────── */
+    .empty-state {
+        padding: 3rem 1rem;
+        text-align: center;
+    }
+
+    .empty-state i {
+        font-size: 3.5rem;
+        color: #D1FAE5;
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    /* ── DATATABLES ───────────────────────────────────── */
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.4rem 0.75rem !important;
+        margin: 0 2px !important;
+        border-radius: 8px !important;
+        min-width: 36px !important;
+        text-align: center !important;
+        display: inline-block !important;
+        font-size: 0.85rem !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: var(--green-dark) !important;
+        color: white !important;
+        border: 1px solid var(--green-dark) !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.current):not(.disabled) {
+        background: rgba(27,67,50,0.08) !important;
+        border: 1px solid var(--green-dark) !important;
+        color: var(--green-dark) !important;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        border: 2px solid #E5E7EB;
+        border-radius: 10px;
+        padding: 6px 12px;
+        font-size: 0.88rem;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .dataTables_wrapper .dataTables_filter input:focus {
+        border-color: var(--green-base);
+    }
+
+    .dataTables_wrapper .dataTables_length select {
+        border: 2px solid #E5E7EB;
+        border-radius: 10px;
+        padding: 4px 8px;
+        font-size: 0.88rem;
+        outline: none;
+    }
+
+    /* ── BTN MODAL SUBMIT ─────────────────────────────── */
+    .btn-submit {
+        background: linear-gradient(135deg, #1B4332, #2D6A4F);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 22px;
+        font-weight: 700;
+        font-size: 0.88rem;
+        transition: all 0.25s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(27,67,50,0.3);
+        color: white;
+    }
+
+    .btn-cancel {
+        background: #F3F4F6;
+        color: var(--muted);
+        border: none;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+    }
+
+    .btn-cancel:hover {
+        background: #E5E7EB;
+        color: #374151;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row gy-4">
+<div class="col-lg-12">
+
+    <!-- ── PAGE HEADER ──────────────────────────────────── -->
+    <div class="page-header">
+        <div class="page-header-content">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h4 class="mb-1" style="font-weight:700;">
+                        <i class="ph ph-users-three me-2"></i>Manajemen Pengguna
+                    </h4>
+                    <p class="mb-0" style="opacity:0.85;font-size:0.9rem;">
+                        Kelola akun pengguna sistem Prediksi Produksi Perkebunan
+                        Kabupaten Bireuen
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <button type="button" class="btn-add-user"
+                            data-bs-toggle="modal"
+                            data-bs-target="#addUserModal">
+                        <i class="ph ph-user-plus"></i>Tambah Pengguna
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── USER TABLE ───────────────────────────────────── -->
+    <div class="card">
+        <div class="card-body" style="padding:24px;">
+
+            <div class="table-responsive">
+                <table class="table table-hover" id="usersTable"
+                       style="width:100%;">
+                    <thead>
+                        <tr>
+                            <th style="width:8%;">No</th>
+                            <th style="width:12%;">Avatar</th>
+                            <th style="width:28%;">Nama Pengguna</th>
+                            <th style="width:20%;">Username</th>
+                            <th style="width:15%;">Role</th>
+                            <th style="width:17%;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if users %}
+                            {% for user in users %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>
+                                    <div class="user-avatar">
+                                        {{ (user.nama_user or user['nama_user'])[0].upper() }}
+                                    </div>
+                                </td>
+                                <td style="text-align:left;font-weight:600;">
+                                    {{ user.nama_user or user['nama_user'] }}
+                                </td>
+                                <td>
+                                    <span style="background:rgba(27,67,50,0.08);
+                                                 color:var(--green-dark);
+                                                 padding:4px 12px;border-radius:20px;
+                                                 font-size:0.82rem;font-weight:600;
+                                                 font-family:monospace;">
+                                        {{ user.username or user['username'] }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span style="background:#D1FAE5;color:#065F46;
+                                                 padding:4px 12px;border-radius:20px;
+                                                 font-size:0.78rem;font-weight:700;">
+                                        <i class="ph ph-shield-check me-1"></i>Admin
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-2 justify-content-center">
+                                        <button type="button" class="btn-edit"
+                                                onclick="openEditModal(
+                                                    {{ user.id or user['id'] }},
+                                                    '{{ user.nama_user or user['nama_user'] }}',
+                                                    '{{ user.username or user['username'] }}'
+                                                )">
+                                            <i class="ph ph-pencil-simple"></i>Edit
+                                        </button>
+                                        <form action="{{ url_for('users_delete') }}"
+                                              method="POST"
+                                              style="display:inline;"
+                                              onsubmit="return confirm('Yakin ingin menghapus pengguna {{ user.nama_user or user['nama_user'] }}?')">
+                                            <input type="hidden" name="id"
+                                                   value="{{ user.id or user['id'] }}">
+                                            <button type="submit" class="btn-delete">
+                                                <i class="ph ph-trash-simple"></i>Hapus
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6">
+                                    <div class="empty-state">
+                                        <i class="ph ph-user-circle-minus"></i>
+                                        <h5 style="color:var(--muted);margin-bottom:8px;">
+                                            Belum Ada Pengguna
+                                        </h5>
+                                        <p style="color:var(--muted);font-size:0.88rem;
+                                                   margin-bottom:16px;">
+                                            Tambah pengguna untuk mengelola sistem prediksi
+                                        </p>
+                                        <button type="button"
+                                                class="btn-submit"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#addUserModal">
+                                            <i class="ph ph-user-plus"></i>
+                                            Tambah Pengguna Pertama
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Footer info -->
+            {% if users %}
+            <div class="mt-3 pt-3 d-flex justify-content-between
+                        align-items-center flex-wrap gap-2"
+                 style="border-top:1px solid #F3F4F6;">
+                <small style="color:var(--muted);">
+                    <i class="ph ph-users me-1"></i>
+                    Total <strong>{{ users|length }}</strong> pengguna terdaftar
+                </small>
+                <div class="d-flex gap-2">
+                    <span class="stats-chip chip-green">
+                        <i class="ph ph-chart-line-up"></i>DES Perkebunan
+                    </span>
+                    <span class="stats-chip chip-teal">
+                        <i class="ph ph-map-pin"></i>Kab. Bireuen
+                    </span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+</div>
+
+<!-- ── MODAL TAMBAH PENGGUNA ─────────────────────────────── -->
+<div class="modal fade" id="addUserModal" tabindex="-1"
+     aria-labelledby="addUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addUserModalLabel">
+                    <i class="ph ph-user-plus me-2"></i>Tambah Pengguna Baru
+                </h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ url_for('users_add') }}" method="POST">
+                <div class="modal-body" style="padding:24px;">
+
+                    <div class="mb-3">
+                        <label class="form-label-custom">
+                            <i class="ph ph-user" style="color:var(--green-base)"></i>
+                            Nama Lengkap
+                        </label>
+                        <input type="text" name="nama_user"
+                               class="form-control-custom"
+                               placeholder="Masukkan nama lengkap" required>
+                        <small style="color:var(--muted);font-size:0.78rem;margin-top:4px;display:block;">
+                            Nama yang akan ditampilkan di sistem
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label-custom">
+                            <i class="ph ph-at" style="color:var(--green-base)"></i>
+                            Username
+                        </label>
+                        <input type="text" name="username"
+                               class="form-control-custom"
+                               placeholder="Masukkan username" required>
+                        <small style="color:var(--muted);font-size:0.78rem;margin-top:4px;display:block;">
+                            Username untuk login ke sistem
+                        </small>
+                    </div>
+
+                    <div class="mb-1">
+                        <label class="form-label-custom">
+                            <i class="ph ph-lock-key" style="color:var(--green-base)"></i>
+                            Password
+                        </label>
+                        <input type="password" name="password"
+                               class="form-control-custom"
+                               placeholder="Masukkan password" required>
+                        <small style="color:var(--muted);font-size:0.78rem;margin-top:4px;display:block;">
+                            Minimal 6 karakter
+                        </small>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel"
+                            data-bs-dismiss="modal">
+                        <i class="ph ph-x"></i>Batal
+                    </button>
+                    <button type="submit" class="btn-submit">
+                        <i class="ph ph-check"></i>Tambah Pengguna
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ── MODAL EDIT PENGGUNA ───────────────────────────────── -->
+<div class="modal fade" id="editUserModal" tabindex="-1"
+     aria-labelledby="editUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editUserModalLabel">
+                    <i class="ph ph-pencil-simple me-2"></i>Edit Pengguna
+                </h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ url_for('users_update') }}" method="POST"
+                  id="editForm">
+                <div class="modal-body" style="padding:24px;">
+                    <input type="hidden" name="id" id="editUserId">
+
+                    <div class="mb-3">
+                        <label class="form-label-custom">
+                            <i class="ph ph-user" style="color:var(--green-base)"></i>
+                            Nama Lengkap
+                        </label>
+                        <input type="text" name="nama_user"
+                               id="editNamaUser"
+                               class="form-control-custom" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label-custom">
+                            <i class="ph ph-at" style="color:var(--green-base)"></i>
+                            Username
+                        </label>
+                        <input type="text" name="username"
+                               id="editUsername"
+                               class="form-control-custom" required>
+                    </div>
+
+                    <div class="mb-1">
+                        <label class="form-label-custom">
+                            <i class="ph ph-lock-key" style="color:var(--green-base)"></i>
+                            Password Baru
+                        </label>
+                        <input type="password" name="password"
+                               class="form-control-custom"
+                               placeholder="Kosongkan jika tidak ingin mengubah">
+                        <small style="color:var(--muted);font-size:0.78rem;
+                                      margin-top:4px;display:block;">
+                            Isi hanya jika ingin mengubah password
+                        </small>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel"
+                            data-bs-dismiss="modal">
+                        <i class="ph ph-x"></i>Batal
+                    </button>
+                    <button type="submit" class="btn-submit">
+                        <i class="ph ph-check"></i>Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function openEditModal(id, nama, username) {
+        document.getElementById('editUserId').value   = id;
+        document.getElementById('editNamaUser').value = nama;
+        document.getElementById('editUsername').value = username;
+        new bootstrap.Modal(document.getElementById('editUserModal')).show();
+    }
+
+    $(document).ready(function() {
+        {% if users %}
+        $('#usersTable').DataTable({
+            pageLength: 10,
+            order: [[0, 'asc']],
+            language: {
+                search      : 'Cari:',
+                lengthMenu  : 'Tampilkan _MENU_ data',
+                info        : 'Menampilkan _START_ – _END_ dari _TOTAL_ pengguna',
+                infoEmpty   : 'Menampilkan 0 – 0 dari 0 pengguna',
+                infoFiltered: '(difilter dari _MAX_ pengguna)',
+                zeroRecords : 'Tidak ada data yang cocok',
+                paginate: {
+                    first: '«', last: '»', next: '›', previous: '‹'
+                }
+            },
+            columnDefs: [
+                { targets: [5], orderable: false }
+            ]
+        });
+        {% endif %}
+
+        setTimeout(function() {
+            $('.alert').fadeOut('slow');
+        }, 5000);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,4 @@
+Komoditas,Alpha (α),Beta (β),Data Aktual 2024 (Ton),Prediksi 2024 (Ton),Error (Ton),MAPE (%),MAE,RMSE,Kategori Akurasi
+Karet,0.2,0.4,2308.26,2320.6219,-12.3619,0.5356,12.3619,12.3619,Sangat Baik
+Pala,0.2,0.2,66.13,65.5145,0.6155,0.9308,0.6155,0.6155,Sangat Baik
+Aren,0.1,0.1,0.16,0.3604,-0.2004,125.28,0.2004,0.2004,Kurang Baik
